@@ -1,0 +1,225 @@
+/* The look. Loaded after style.css.
+   Home is a lit studio: backdrop, floor and one tooth that tells you its name. */
+:root {
+  --light: #ffe9ec; /* where the studio light lands */
+  --shade: #efa9b7; /* the far edge of the backdrop */
+}
+
+/* ---- Brand ---- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.375rem;
+}
+.mark {
+  width: 1.9rem;
+  height: 2.1rem;
+  flex: none;
+}
+.top {
+  background: none;
+  position: relative;
+}
+.is-booking .top {
+  position: sticky;
+  background: var(--gum);
+}
+body {
+  background: var(--gum);
+}
+body:not(.is-booking) {
+  background:
+    radial-gradient(58% 46% at 64% 40%, var(--light), transparent 100%),
+    linear-gradient(to bottom, var(--gum) 45%, var(--shade) 100%) var(--gum);
+}
+
+/* ---- First screen, phone ---- */
+body:not(.is-booking) main {
+  position: relative;
+}
+.headline {
+  position: relative;
+  font-size: clamp(3rem, 15.6vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+body:not(.is-booking) .mouth {
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  margin: -0.25rem 0 0;
+}
+body:not(.is-booking) .stage {
+  aspect-ratio: auto;
+  height: min(52svh, 112vw);
+}
+.mouth2d {
+  overflow: hidden;
+}
+.side {
+  top: auto;
+  bottom: 0;
+  font-size: 0.875rem;
+}
+.side-right {
+  left: var(--side);
+}
+.side-left {
+  right: var(--side);
+}
+.choose {
+  position: relative;
+  z-index: 2;
+  max-width: none;
+  padding: 0.5rem var(--side) 1.5rem;
+}
+.actions {
+  margin-top: 0;
+  gap: 0.125rem;
+}
+.button-main {
+  font-size: 1.25rem;
+}
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.more .button-quiet {
+  padding-inline: 0;
+  border-inline: 0;
+}
+.from-list[open] {
+  flex-basis: 100%;
+}
+.from-list summary {
+  width: fit-content;
+  padding: 0.75rem 0;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  list-style: none;
+}
+.from-list summary::-webkit-details-marker {
+  display: none;
+}
+.foot {
+  background: none;
+  padding-block: 0.75rem 1rem;
+}
+
+/* ---- The name, tied to the tooth by a line ---- */
+#tooth-name {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 2rem;
+  min-height: 0;
+  padding: 0.5rem 0.875rem 0.375rem;
+  border-radius: 6px;
+  background: var(--wine);
+  color: var(--enamel);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+#tooth-name.is-chosen {
+  color: var(--enamel);
+}
+.leader {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.leader path {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 1.5;
+}
+.is-booking #tooth-name,
+.is-booking .side,
+.is-booking .leader {
+  display: none;
+}
+
+/* ---- First screen, laptop ---- */
+@media (min-width: 900px) {
+  body:not(.is-booking) main {
+    display: block;
+    min-height: max(34rem, 100svh - var(--bar) - 3.5rem);
+  }
+  body:not(.is-booking) .headline {
+    padding-top: clamp(0.5rem, 3svh, 2.5rem);
+    font-size: min(8.9vw, 23svh);
+  }
+  body:not(.is-booking) .mouth {
+    position: absolute;
+    inset: -3.5rem 0 -1rem auto;
+    align-self: stretch;
+    width: 57%;
+    height: auto;
+  }
+  body:not(.is-booking) .stage {
+    height: 100%;
+  }
+  .choose {
+    position: absolute;
+    left: 0;
+    bottom: 1rem;
+    width: 24rem;
+    padding: 0 0 0 var(--side);
+    box-sizing: content-box;
+  }
+  .choose > * {
+    max-width: none;
+  }
+  .button-main {
+    min-height: 4rem;
+    font-size: 1.375rem;
+  }
+  .from-list[open] {
+    position: absolute;
+    bottom: 5rem;
+    left: var(--side);
+    right: 0;
+    padding: 0.75rem;
+    border-radius: 6px;
+    background: var(--enamel);
+  }
+  #tooth-name {
+    font-size: 1.375rem;
+  }
+  .side {
+    bottom: 3.5rem;
+    font-size: 0.9375rem;
+  }
+  .side-right {
+    left: 14%;
+  }
+  .side-left {
+    right: 14%;
+  }
+  .foot {
+    padding-block: 0.5rem 1rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* The 2D mouth has no tooth to point at, so the name rests between its jaws. */
+.mouth:has(.mouth2d) #tooth-name {
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}

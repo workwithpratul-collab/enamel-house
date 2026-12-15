@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enamel House 3D mouth test</title>
+<meta name="claude:search" content="An interactive 3D human mouth on a pink page. A person turns it, taps any of 28 teeth to mark it magenta, and runs a five second test that reports loading time and frames per second on their device. First step of Enamel House, a fictional dental clinic concept.">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gum:#ffd6dc;--wine:#4a1528;--dye:#c4006a;--steel:#d4d6d9;--ink:#1d1b22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--gum);color:var(--wine);font:17px/1.45 'Anek Latin',system-ui,sans-serif;overflow-x:clip}
+h1,p,dl,dd{margin:0}
+header{font-size:22px;font-weight:600;letter-spacing:-.01em;max-width:1240px;margin:auto;padding:22px 32px 0}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;max-width:1240px;margin:auto;padding:0 32px;min-height:min(calc(100svh - 60px),700px)}
+h1{font-size:clamp(44px,6.2vw,82px);line-height:.94;font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+.pick{margin-top:28px}.pick b{display:block;font-weight:500;font-size:24px;line-height:1.2;color:var(--dye)}
+label{display:block;margin-top:18px;font-size:15px}
+select,button{font:500 17px 'Anek Latin',system-ui,sans-serif;min-height:48px;border-radius:6px;border:1.5px solid var(--wine);color:var(--wine);background:transparent;padding:6px 14px}
+select{display:block;width:100%;max-width:310px;margin-top:6px}
+:focus-visible{outline:3px solid var(--dye);outline-offset:3px}
+#stage{height:min(72svh,620px);position:relative}
+#stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s}
+#stage.ready canvas{opacity:1}#stage.flat{display:none}
+section{background:var(--steel);color:var(--ink)}
+.in{max-width:1240px;margin:auto;padding:32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center}
+section button{background:var(--ink);border-color:var(--ink);color:#fff;margin-top:14px;padding:6px 20px}section button:disabled{background:#6b6b72;border-color:#6b6b72}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}dt{font-size:15px}dd{font-size:36px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+footer{background:var(--steel);color:var(--ink);font-size:14px}footer p{max-width:1240px;margin:auto;padding:0 32px 28px}
+@media(max-width:760px){header{padding:18px 20px 0}main{grid-template-columns:minmax(0,1fr);padding:20px 20px 8px;min-height:0}#stage{order:2;height:min(54svh,430px);margin:0 -20px}.pick{margin-top:14px}.in{grid-template-columns:minmax(0,1fr);padding:26px 20px}footer p{padding:0 20px 26px}dd{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>Enamel House</header>
+<main><div><h1>Tap the tooth that hurts.</h1>
+<div class="pick" aria-live="polite"><b id="name">Lower left first molar</b><span id="num">Tooth 36</span></div>
+<label>Or choose from a list<select id="list"></select></label></div>
+<div id="stage"></div></main>
+<section><div class="in"><div><p id="verdict" aria-live="polite">Drag to turn the mouth. Then test how smoothly it runs here.</p><button id="run" disabled>Run speed test</button></div>
+<dl><div><dt>3D ready in</dt><dd id="load">–</dd></div><div><dt>Frames a second</dt><dd id="fps">–</dd></div><div><dt>Slowest frames</dt><dd id="slow">–</dd></div></dl></div></section>
+<footer><p>Enamel House is a concept clinic, not a real business. Tooth and gum shapes: BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC Attribution 4.0 International</a>. Simplified for the web.</p></footer>
+<script>/*JS*/</script></body></html>

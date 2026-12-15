@@ -111,7 +111,7 @@ function drawJaw(ids, sizes, up) {
         'g',
         {
           class: 'tooth',
-          id,
+          'data-tooth': id,
           role: 'radio',
           'aria-label': toothName(id),
           transform: `translate(${n(x)} ${n(y(depth))}) rotate(${n(turn)})`,
@@ -126,6 +126,21 @@ function drawJaw(ids, sizes, up) {
     );
   });
   return jaw;
+}
+
+// A small still mouth that lights up some of its teeth.
+export function createMap(host) {
+  const upper = drawJaw(upperRow, SIZES.upper, -1);
+  const lower = drawJaw(lowerRow, SIZES.lower, 1);
+  const half = VIEW / 2;
+  host.replaceChildren(
+    svg('svg', { class: 'map', viewBox: `${-half} ${-half} ${VIEW} ${VIEW}`, 'aria-hidden': true }, upper, lower),
+  );
+  const teeth = [...host.querySelectorAll('.tooth')];
+  for (const el of teeth) el.removeAttribute('role');
+  return (ids) => {
+    for (const el of teeth) el.classList.toggle('is-lit', ids.includes(el.dataset.tooth));
+  };
 }
 
 // `opening` plays the mouth opening and calls onOpen once it is open.
@@ -144,7 +159,7 @@ export function createMouth2d(host, { chosen, opening, onChoose, onOpen }) {
     lower,
   );
   host.replaceChildren(root);
-  const teeth = new Map([...root.querySelectorAll('.tooth')].map((el) => [el.id, el]));
+  const teeth = new Map([...root.querySelectorAll('.tooth')].map((el) => [el.dataset.tooth, el]));
 
   let turn = 0;
   let open = opening ? SHUT : 1;
@@ -207,7 +222,7 @@ export function createMouth2d(host, { chosen, opening, onChoose, onOpen }) {
       dragged = false;
       return;
     }
-    let best = e.target.closest('.tooth')?.id;
+    let best = e.target.closest('.tooth')?.dataset.tooth;
     if (!best) {
       let nearest = root.clientWidth * 0.1;
       for (const [id, el] of teeth) {
@@ -224,7 +239,7 @@ export function createMouth2d(host, { chosen, opening, onChoose, onOpen }) {
 
   // ---- Keyboard ----
   root.addEventListener('keydown', (e) => {
-    const id = e.target.closest('.tooth')?.id;
+    const id = e.target.closest('.tooth')?.dataset.tooth;
     if (!id) return;
     const row = upperRow.includes(id) ? upperRow : lowerRow;
     const i = row.indexOf(id);
@@ -244,5 +259,12 @@ export function createMouth2d(host, { chosen, opening, onChoose, onOpen }) {
 
   draw();
   select(chosen);
-  return { select };
+  return {
+    select,
+    point: () => null, // the name rests between the jaws instead of beside its tooth
+    setOpen(amount) {
+      open = SHUT + (1 - SHUT) * amount;
+      draw();
+    },
+  };
 }

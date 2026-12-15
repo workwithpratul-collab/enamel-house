@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { config } from '../src/config.js';
 import { groups, upperRow, lowerRow, toothName, NOT_SURE } from '../src/teeth.js';
 import {
-  freeDays, readIndianMobile, readName, furthestStep, buildMessage, whatsappLink, slotLabel,
+  freeDays, readIndianMobile, readName, furthestStep, stepsFor, answerRows, NO_PAIN, buildMessage, whatsappLink, slotLabel,
 } from '../src/booking-logic.js';
 
 const HOUR = 3600000;
@@ -62,6 +62,24 @@ test('only a clear No passes the safety question', () => {
   assert.equal(furthestStep({ ...answers, flags: 'Yes' }, before), 3);
   assert.equal(furthestStep({ ...answers, flags: 'Not sure' }, before), 3);
   assert.equal(furthestStep(answers, answers.slot + 1), 3, 'a slot that has passed');
+});
+
+test('a treatment takes the place of the tooth', () => {
+  const booking = { ...answers, tooth: null, treatment: 'Implant' };
+  const message = buildMessage('Enamel House', booking);
+  assert.match(message, /Treatment: Implant\n/);
+  assert.doesNotMatch(message, /Tooth:/);
+  assert.equal(answerRows(booking)[0].join(), 'Treatment,Implant');
+});
+
+test('no pain skips the question about how long', () => {
+  const booking = { ...answers, tooth: null, treatment: 'Teeth alignment', feel: NO_PAIN, since: '' };
+  assert.ok(!stepsFor(booking).includes('since'));
+  assert.equal(furthestStep(booking, before), 4);
+  assert.equal(furthestStep({ ...booking, flags: '' }, before), 1);
+  assert.equal(furthestStep({ ...booking, flags: 'Yes' }, before), 2, 'safety still stops it');
+  assert.doesNotMatch(buildMessage('Enamel House', booking), /Since:/);
+  assert.match(buildMessage('Enamel House', booking), /Feels: No pain\n/);
 });
 
 test('message and link', () => {

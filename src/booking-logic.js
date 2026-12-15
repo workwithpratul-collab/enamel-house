@@ -9,6 +9,8 @@ export const FEELINGS = [
   'Something else',
   'Not sure',
 ];
+// Someone booking a treatment may have nothing that hurts.
+export const NO_PAIN = 'No pain';
 export const DURATIONS = ['Today', 'A few days', 'Weeks', 'Not sure'];
 
 // ---- Times ----
@@ -74,25 +76,34 @@ export const readName = (text) => {
 };
 
 // ---- How far the visitor may go ----
-export const STEPS = ['feel', 'since', 'flags', 'time', 'details', 'summary'];
+const STEPS = ['feel', 'since', 'flags', 'time', 'details', 'summary'];
+
+// With no pain there is no "how long has it been there?" to ask.
+export const stepsFor = (a) => (a.feel === NO_PAIN ? STEPS.filter((s) => s !== 'since') : STEPS);
 
 // The furthest step the answers allow. Anything but a clear "No" to the safety
-// question stops at step 3, where the page asks them to call.
+// question stops at the time step, where the page asks them to call instead.
 export function furthestStep(a, now = Date.now()) {
-  if (!a.feel) return 0;
-  if (!a.since) return 1;
-  if (!a.flags) return 2;
-  if (a.flags !== 'No' || !a.slot || a.slot <= now) return 3;
-  if (readName(a.name).error || readIndianMobile(a.phone).error) return 4;
-  return 5;
+  const done = {
+    feel: a.feel,
+    since: a.since,
+    flags: a.flags,
+    time: a.flags === 'No' && a.slot > now,
+    details: !readName(a.name).error && !readIndianMobile(a.phone).error,
+  };
+  const steps = stepsFor(a);
+  const next = steps.findIndex((s) => !done[s]);
+  return next < 0 ? steps.length - 1 : next;
 }
 
 // ---- The message ----
 export function answerRows(a) {
   return [
-    ['Tooth', a.tooth === NOT_SURE ? 'Not sure' : toothName(a.tooth)],
+    a.treatment
+      ? ['Treatment', a.treatment]
+      : ['Tooth', a.tooth === NOT_SURE ? 'Not sure' : toothName(a.tooth)],
     ['Feels', a.feel],
-    ['Since', a.since],
+    ...(a.feel === NO_PAIN ? [] : [['Since', a.since]]),
     ['Swelling, fever, or trouble swallowing or breathing', a.flags],
     ['Time', slotLabel(a.slot)],
   ];

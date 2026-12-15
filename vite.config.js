@@ -1,3 +1,17 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 
-export default defineConfig({ base: './' });
+// Every page shares its head, header, footer and booking: <!-- include header -->
+// is replaced by partials/header.html.
+const partials = {
+  name: 'partials',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) =>
+      html.replace(/<!-- include (\w+) -->/g, (_, name) =>
+        readFileSync(new URL(`./partials/${name}.html`, import.meta.url), 'utf8').trim(),
+      ),
+  },
+};
+
+export default defineConfig({ base: './', plugins: [partials] });

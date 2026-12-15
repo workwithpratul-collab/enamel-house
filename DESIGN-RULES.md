@@ -25,6 +25,11 @@ Follow these in every phase. Apply to a phase only what belongs to it.
 - After a big scene, follow with a calm section that scrolls normally.
 - The Book button is always within reach.
 
+## Depth
+- Depth is allowed when it comes from light: the studio backdrop, real 3D shadows, and one object overlapping another.
+- Still banned: decorative gradients, glass, glow, neon, shadows on cards, and rows of identical cards.
+- Every section needs one strong visual idea. A heading, a paragraph and some boxes is not a design.
+
 ## Navigation
 - On laptop, show the links and one Book button.
 - On phones, use a full-screen wine-coloured menu with large light links. It opens in under 0.7 seconds and closes faster.

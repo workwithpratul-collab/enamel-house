@@ -1,11 +1,14 @@
-// The booking steps. Answers live in memory only: nothing is stored, and nothing
-// is sent until the visitor opens WhatsApp themselves.
+// The booking: a layer on top of the page, so the visitor never loses their place.
+// Answers live in memory only: nothing is stored, and nothing is sent until the
+// visitor opens WhatsApp themselves.
 import { config } from './config.js';
 import { toothName, NOT_SURE } from './teeth.js';
+import { h, calm, lockPage, EASE } from './dom.js';
 import {
   FEELINGS,
+  NO_PAIN,
   DURATIONS,
-  STEPS,
+  stepsFor,
   freeDays,
   timeLabel,
   readName,
@@ -16,17 +19,6 @@ import {
   dialable,
   whatsappLink,
 } from './booking-logic.js';
-
-const h = (tag, props = {}, ...children) => {
-  const el = document.createElement(tag);
-  for (const [key, value] of Object.entries(props)) {
-    if (key.startsWith('on')) el.addEventListener(key.slice(2), value);
-    else if (value === true) el.setAttribute(key, '');
-    else if (value !== false && value != null) el.setAttribute(key, value);
-  }
-  el.append(...children.filter((c) => c != null));
-  return el;
-};
 
 const heading = (text) => h('h2', { tabindex: -1 }, text);
 
@@ -50,16 +42,23 @@ async function copy(text) {
   }
 }
 
-export function createBooking(panel, { onBack, onStep, onChangeTooth }) {
-  const answers = { tooth: null, feel: '', since: '', flags: '', slot: 0, name: '', phone: '' };
+// onOpen and onClose let the page move the mouth in and out of the booking.
+export function createBooking({ onOpen, onClose, onChangeTooth }) {
+  const dialog = document.getElementById('booking');
+  const panel = document.getElementById('booking-panel');
+  const answers = {
+    tooth: null, treatment: '', feel: '', since: '', flags: '', slot: 0, name: '', phone: '',
+  };
   let dayShown = 0;
+
+  // ---- The screens ----
 
   // Shown when the visitor comes back to a question they have already answered.
   const onward = (step) =>
     furthestStep(answers) > step
       ? h(
           'button',
-          { class: 'button button-main', type: 'button', onclick: () => onStep(step + 1) },
+          { class: 'button button-main', type: 'button', onclick: () => go(step + 1) },
           'Continue',
         )
       : null;
@@ -72,7 +71,7 @@ export function createBooking(panel, { onBack, onStep, onChangeTooth }) {
       ...options.map((option) =>
         choice(option, answers[key] === option, () => {
           answers[key] = option;
-          onStep(step + 1);
+          go(step + 1);
         }),
       ),
     ),
@@ -95,7 +94,7 @@ export function createBooking(panel, { onBack, onStep, onChangeTooth }) {
     ];
   }
 
-  function times() {
+  function times(step) {
     const days = freeDays(config);
     const chosenDay = days.findIndex((d) => d.slots.includes(answers.slot));
     if (chosenDay < 0) answers.slot = 0; // the time has passed while the page sat open
@@ -119,7 +118,7 @@ export function createBooking(panel, { onBack, onStep, onChangeTooth }) {
         ...(days[dayShown]?.slots ?? []).map((slot) =>
           choice(timeLabel(slot), slot === answers.slot, () => {
             answers.slot = slot;
-            onStep(4);
+            go(step + 1);
           }),
         ),
       );
@@ -132,7 +131,7 @@ export function createBooking(panel, { onBack, onStep, onChangeTooth }) {
       days.length
         ? null
         : h('p', { class: 'note' }, 'Add opening times and sample slots in config.js'),
-      onward(3),
+      onward(step),
     ];
   }
 
@@ -174,7 +173,7 @@ export function createBooking(panel, { onBack, onStep, onChangeTooth }) {
     };
   }
 
-  function details() {
+  function details(step) {
     const rows = [
       formRow('name', 'Your name', readName, { autocomplete: 'name', maxlength: 60 }),
       formRow('phone', 'Mobile number', readIndianMobile, {
@@ -187,7 +186,7 @@ export function createBooking(panel, { onBack, onStep, onChangeTooth }) {
       e.preventDefault();
       const wrong = rows.filter((row) => !row.check());
       if (wrong.length) wrong[0].input.focus();
-      else onStep(5);
+      else go(step + 1);
     };
     return [
       heading('Who is coming in?'),
@@ -253,70 +252,170 @@ export function createBooking(panel, { onBack, onStep, onChangeTooth }) {
     ];
   }
 
-  const screens = [
-    () => question(0, 'What does it feel like?', 'feel', FEELINGS),
-    () => question(1, 'How long has it been there?', 'since', DURATIONS),
-    () =>
+  const screens = {
+    feel: (step) =>
       question(
-        2,
+        step,
+        'What does it feel like?',
+        'feel',
+        answers.treatment ? [NO_PAIN, ...FEELINGS] : FEELINGS,
+      ),
+    since: (step) => question(step, 'How long has it been there?', 'since', DURATIONS),
+    flags: (step) =>
+      question(
+        step,
         'Do you have facial swelling, fever, or trouble swallowing or breathing?',
         'flags',
         ['No', 'Yes', 'Not sure'],
       ),
-    () => (answers.flags === 'No' ? times() : urgent()),
+    time: (step) => (answers.flags === 'No' ? times(step) : urgent()),
     details,
     summary,
-  ];
+  };
 
-  const toothLabel = h('p', { class: 'tooth-name' });
+  // ---- Drawing a step ----
+  let step = null; // null while the booking is closed
+
+  function subject() {
+    const name = answers.treatment || toothName(answers.tooth);
+    const known = answers.treatment || answers.tooth !== NOT_SURE;
+    return h(
+      'div',
+      { class: 'booking-subject' },
+      h('p', { class: known ? 'booking-name is-chosen' : 'booking-name' }, name),
+      answers.treatment
+        ? null
+        : h('p', { class: 'booking-hint' }, 'Tap another tooth to change it.'),
+      answers.treatment
+        ? null
+        : h(
+            'button',
+            { class: 'button button-quiet booking-change', type: 'button', onclick: change },
+            'Change tooth',
+          ),
+    );
+  }
+
+  // Shows the step asked for, or the furthest one the answers allow.
+  function draw(wanted, { focus = true } = {}) {
+    step = Math.min(wanted, furthestStep(answers));
+    const steps = stepsFor(answers);
+    const stopped = steps[step] === 'time' && answers.flags !== 'No';
+    panel.replaceChildren(
+      h(
+        'div',
+        { class: 'booking-head' },
+        h(
+          'div',
+          { class: 'booking-top' },
+          h(
+            'button',
+            { class: 'button button-line', type: 'button', onclick: () => history.back() },
+            'Back',
+          ),
+          stopped ? null : h('p', { class: 'progress-text' }, `Step ${step + 1} of ${steps.length}`),
+          h('button', { class: 'button button-quiet', type: 'button', onclick: close }, 'Close'),
+        ),
+        stopped
+          ? null
+          : h(
+              'div',
+              { class: 'bars', 'aria-hidden': 'true' },
+              ...steps.map((_, i) => h('span', { class: i <= step ? 'done' : null })),
+            ),
+        subject(),
+      ),
+      h('div', { class: 'booking-body' }, ...screens[steps[step]](step).filter(Boolean)),
+    );
+    if (focus) {
+      panel.scrollTop = 0;
+      panel.querySelector('h2').focus({ preventScroll: true });
+    }
+  }
+
+  // ---- Opening, moving and closing ----
+  // Each step is a browser history entry, so a phone's own back button works too.
+  const session = String(Date.now());
+  let origin = null;
+  let unlock = null;
+  let afterClose = null;
+
+  function show(state) {
+    const open = state?.session === session && state.step != null;
+    if (!open) {
+      if (dialog.open) dialog.close();
+      return;
+    }
+    const opening = !dialog.open;
+    if (opening) {
+      unlock = lockPage();
+      dialog.showModal();
+    }
+    draw(state.step);
+    if (opening) {
+      onOpen(answers);
+      openFrom(origin);
+    }
+  }
+
+  function go(next) {
+    const depth = (history.state?.session === session ? history.state.depth : 0) + 1;
+    const state = { session, step: next, depth };
+    history.pushState(state, '');
+    show(state);
+  }
+
+  const close = () => history.go(-(history.state?.depth ?? 1));
+
+  function change() {
+    afterClose = onChangeTooth;
+    close();
+  }
+
+  dialog.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    close();
+  });
+  dialog.addEventListener('close', () => {
+    step = null;
+    unlock?.();
+    unlock = null;
+    onClose();
+    afterClose?.();
+    afterClose = null;
+    // A second Escape can close a dialog without asking first.
+    if (history.state?.session === session && history.state.depth) close();
+  });
+
+  // Entries left over from before a reload have no answers behind them, so they stay closed.
+  addEventListener('popstate', (e) => show(e.state));
+
+  // The booking surface grows out of the chosen tooth, or the button that was pressed.
+  function openFrom(at) {
+    if (calm || !at) return;
+    const box = panel.getBoundingClientRect();
+    const x = at.x - box.left;
+    const y = at.y - box.top;
+    const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
+    panel.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+      { duration: 480, easing: EASE },
+    );
+  }
 
   return {
+    // `about` is { tooth } or { treatment }, and `from` is a point on the screen.
+    open(about, from) {
+      answers.treatment = about.treatment ?? '';
+      if (about.tooth) answers.tooth = about.tooth;
+      if (!answers.treatment && answers.feel === NO_PAIN) answers.feel = '';
+      origin = from;
+      go(0);
+    },
     setTooth(id) {
       answers.tooth = id;
-      toothLabel.textContent = toothName(id);
-      toothLabel.classList.toggle('is-chosen', id !== NOT_SURE);
-    },
-
-    // Shows the step asked for, or the furthest one the answers allow.
-    show(wanted, { focus = true } = {}) {
-      const step = Math.min(wanted, furthestStep(answers));
-      const stopped = step === 3 && answers.flags !== 'No';
-      const progress = h(
-        'div',
-        { class: 'progress' },
-        h('p', {}, `Step ${step + 1} of ${STEPS.length}`),
-        h(
-          'div',
-          { class: 'bars', 'aria-hidden': 'true' },
-          ...STEPS.map((_, i) => h('span', { class: i <= step ? 'done' : null })),
-        ),
-      );
-      const content = screens[step]().filter(Boolean);
-      panel.replaceChildren(
-        h(
-          'div',
-          { class: 'booking-inner' },
-          h(
-            'div',
-            { class: 'booking-top' },
-            h('button', { class: 'button button-line', type: 'button', onclick: onBack }, 'Back'),
-            stopped ? null : progress,
-          ),
-          h(
-            'div',
-            { class: 'booking-tooth' },
-            toothLabel,
-            h(
-              'button',
-              { class: 'button button-quiet', type: 'button', onclick: onChangeTooth },
-              'Change tooth',
-            ),
-          ),
-          ...content,
-        ),
-      );
-      if (focus) panel.querySelector('h2').focus({ preventScroll: true });
-      return step;
+      // On a laptop the mouth stays beside the booking, so the tooth can change at any step.
+      if (step !== null && !answers.treatment) draw(step, { focus: false });
     },
   };
 }

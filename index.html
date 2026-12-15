@@ -1,72 +1,53 @@
 <!doctype html>
 <html lang="en-IN">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Enamel House: tap the tooth that hurts and book a visit</title>
     <meta
       name="description"
       content="Tap the tooth that hurts, answer a few short questions and pick a time with a dentist at Enamel House."
     />
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#FFD6DC" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Loaded without blocking, so the page and the mouth never wait for the font. -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600&display=swap"
-      media="print"
-      onload="this.media = 'all'"
-    />
-    <link rel="stylesheet" href="./src/style.css" />
-    <script type="module" src="./src/main.js"></script>
+    <!-- include head -->
   </head>
   <body>
-    <header class="top">
-      <p class="brand" id="brand">Enamel House</p>
-      <button class="button" id="book" type="button">Book</button>
-    </header>
+    <!-- include header -->
 
-    <main>
-      <h1 class="headline">Tap the tooth<br />that hurts.</h1>
+    <main id="main">
+      <section class="hero studio" data-tone="clear">
+        <h1 class="headline">Tap the tooth<br />that hurts.</h1>
 
-      <div class="mouth">
-        <div class="stage" id="stage"></div>
-        <p class="side side-right" aria-hidden="true">Your right</p>
-        <p class="side side-left" aria-hidden="true">Your left</p>
-      </div>
-
-      <div class="choose">
-        <p class="tooth-name" id="tooth-name">Choose a tooth</p>
-        <div class="actions">
-          <button class="button button-main" id="see-times" type="button">See free times</button>
-          <button class="button button-quiet" id="not-sure" type="button">
-            I’m not sure which tooth
-          </button>
+        <div class="hero-place" data-place="mouth">
+          <!-- The mouth, its name tag and the line between them. They move around the page together. -->
+          <div class="rig" id="rig">
+            <div class="stage" id="stage"></div>
+            <p class="side side-right" aria-hidden="true">Your right</p>
+            <p class="side side-left" aria-hidden="true">Your left</p>
+            <svg class="leader" aria-hidden="true"><path id="leader" /></svg>
+            <p class="tooth-name" id="tooth-name">Choose a tooth</p>
+            <p class="sr-only" id="announce" aria-live="polite"></p>
+          </div>
         </div>
-        <label class="label" for="tooth-list">Or choose from the list</label>
-        <select class="field" id="tooth-list">
-          <option value="">Choose a tooth</option>
-        </select>
-      </div>
 
-      <section class="booking" id="booking" aria-label="Book a visit" hidden></section>
+        <div class="choose">
+          <button class="button button-main" id="see-times" type="button" data-book>
+            See free times
+          </button>
+          <div class="more">
+            <button class="button button-quiet" id="not-sure" type="button">
+              I’m not sure which tooth
+            </button>
+            <details class="from-list">
+              <summary>Choose from a list</summary>
+              <label class="label" for="tooth-list">Which tooth?</label>
+              <select class="field" id="tooth-list">
+                <option value="">Choose a tooth</option>
+              </select>
+            </details>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <p class="sr-only" id="announce" aria-live="polite"></p>
-    <noscript>
-      <p class="noscript">This page needs JavaScript to show the mouth and take a booking.</p>
-    </noscript>
-
-    <footer class="foot">
-      <p>Enamel House is a concept clinic, not a real business.</p>
-      <p>
-        Tooth and gum shapes: BodyParts3D, © The Database Center for Life Science licensed under
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>.
-        Simplified for the web.
-      </p>
-    </footer>
+    <!-- include footer -->
+    <!-- include booking -->
   </body>
 </html>
