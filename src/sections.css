@@ -35,6 +35,9 @@ section h2 {
 .top[data-tone='gum'] {
   background: var(--gum);
 }
+.top[data-tone='rose'] {
+  background: var(--rose-read);
+}
 .top[data-tone='wine'] {
   background: var(--wine);
   color: var(--enamel);
@@ -205,7 +208,6 @@ section h2 {
 }
 .hand .palm {
   fill: var(--gum);
-  stroke-width: 20;
 }
 .hand-words {
   grid-column: 1;
@@ -887,8 +889,12 @@ section h2 {
   }
   .treat-place {
     position: absolute;
-    inset: 0 0 5.5rem 32%;
+    inset: var(--bar) 0 5.5rem 32%;
     min-height: 0;
+  }
+  /* The jaw is longer than the stage, so its far end goes into the dark beside the words. */
+  .treat:has([data-mode='implant'][aria-pressed='true']) .treat-place {
+    mask-image: linear-gradient(to right, transparent 2%, #000 30%);
   }
   .treat-words {
     position: absolute;

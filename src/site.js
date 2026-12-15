@@ -1,6 +1,6 @@
 // What every page has around its content: header colour, contact buttons, phone bar and menu.
 import { config } from './config.js';
-import { dialable, whatsappLink } from './booking-logic.js';
+import { dialable, priceRange, whatsappLink } from './booking-logic.js';
 import { $, calm, h, lockPage, EASE } from './dom.js';
 
 export function setUpSite() {
@@ -8,9 +8,19 @@ export function setUpSite() {
   if (!config.showTestimonials) document.querySelector('[data-testimonials]')?.remove();
 
   // On the homepage, links to its own sections scroll instead of loading the page again.
+  const here = location.pathname.split('/').pop() || 'index.html';
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.getAttribute('href') === `./${here}`) a.setAttribute('aria-current', 'page');
+  }
   for (const a of document.querySelectorAll('a[href*="index.html#"]')) {
     const id = a.getAttribute('href').split('#')[1];
     if ($(id)) a.setAttribute('href', `#${id}`);
+  }
+
+  for (const el of document.querySelectorAll('[data-price]')) {
+    const price = config.prices[el.dataset.price];
+    el.textContent = priceRange(price);
+    el.nextElementSibling.textContent = `Sample price. ${price.visits}.`;
   }
 
   // ---- Contact buttons. Without a number they explain what is missing instead of breaking. ----
@@ -50,31 +60,40 @@ export function setUpSite() {
 
 function setUpMenu() {
   const menu = $('menu');
-  if (!menu) return;
   let unlock = null;
-  const from = 'circle(0% at calc(100% - 2.5rem) 2.1rem)';
-  const to = 'circle(150% at calc(100% - 2.5rem) 2.1rem)';
+  let closing = null;
+  // It grows out of the menu button's corner and goes back into it.
+  const from = 'circle(0% at calc(100% - 3rem) 2.1rem)';
+  const to = 'circle(150% at calc(100% - 3rem) 2.1rem)';
 
   $('menu-open').addEventListener('click', () => {
     unlock = lockPage();
     menu.showModal();
     if (!calm) menu.animate({ clipPath: [from, to] }, { duration: 520, easing: EASE });
   });
-  const close = async () => {
-    if (!calm) {
-      await menu.animate({ clipPath: [to, from] }, { duration: 260, easing: 'ease-in' }).finished;
-    }
-    menu.close();
-  };
-  menu.addEventListener('close', () => {
+
+  const shut = () => {
+    closing?.cancel();
+    closing = null;
+    if (menu.open) menu.close();
     unlock?.();
     unlock = null;
-  });
+  };
+  const close = () => {
+    if (calm) shut();
+    if (calm || closing) return;
+    closing = menu.animate(
+      { clipPath: [to, from] },
+      { duration: 260, easing: 'ease-in', fill: 'forwards' },
+    );
+    closing.onfinish = shut;
+  };
   menu.addEventListener('cancel', (e) => {
     e.preventDefault();
     close();
   });
+  menu.addEventListener('close', shut);
   $('menu-close').addEventListener('click', close);
-  // Links work at once. Closing first lets a section on this page scroll into view.
-  for (const a of menu.querySelectorAll('a')) a.addEventListener('click', () => menu.close());
+  // A link or Book closes the menu at once, before its own action runs.
+  for (const el of menu.querySelectorAll('a, [data-book]')) el.addEventListener('click', shut);
 }

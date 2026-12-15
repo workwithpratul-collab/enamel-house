@@ -14,4 +14,10 @@ const partials = {
   },
 };
 
-export default defineConfig({ base: './', plugins: [partials] });
+const pages = ['index', 'implants', 'teeth-alignment', 'root-canal'];
+
+export default defineConfig({
+  base: './',
+  plugins: [partials],
+  build: { rollupOptions: { input: pages.map((name) => `${name}.html`) } },
+});

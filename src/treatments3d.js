@@ -144,9 +144,9 @@ function buildMouth(studio, set, parts) {
         set.floor.position.y = -2.7;
         set.aim(0);
       } else {
-        const d = Math.max(9.5, 9 / Math.min(1.2, aspect));
+        const d = Math.max(10.5, 10 / Math.min(1.2, aspect));
         camera.position.set(gap.x + d * 0.62, d * 0.33 - 0.5, gap.z + d * 0.71);
-        camera.lookAt(gap.x - 0.1, -0.5, gap.z);
+        camera.lookAt(gap.x - 0.1, -0.35, gap.z);
         set.floor.position.y = -2.5;
         set.aim(Math.atan2(0.62, 0.71));
       }

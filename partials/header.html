@@ -1,9 +1,39 @@
-<header class="top" id="top">
+<a class="skip" href="#main">Skip to the page</a>
+    <header class="top" id="top">
       <a class="brand" href="./index.html">
         <svg class="mark" viewBox="0 0 38 42" aria-hidden="true">
           <path fill="currentColor" d="M19 1 36 15v13c0 7-2 13-6 13-5 0-4-12-11-12S13 41 8 41c-4 0-6-6-6-13V15Z" />
         </svg>
-        <span data-clinic-name>Enamel House</span>
+        <span translate="no" data-clinic-name>Enamel House</span>
       </a>
-      <button class="button" type="button" data-book>Book</button>
+      <nav class="top-links" aria-label="Main">
+        <a href="./index.html#treatments">Treatments</a>
+        <a href="./index.html#prices">Prices</a>
+        <a href="./index.html#visit">Visit</a>
+      </nav>
+      <button class="button top-book" type="button" data-book>Book</button>
+      <button class="button button-line menu-open" id="menu-open" type="button" aria-haspopup="dialog">
+        Menu
+      </button>
     </header>
+
+    <dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
+      <div class="menu-top">
+        <span class="brand">
+          <svg class="mark" viewBox="0 0 38 42" aria-hidden="true">
+            <path fill="currentColor" d="M19 1 36 15v13c0 7-2 13-6 13-5 0-4-12-11-12S13 41 8 41c-4 0-6-6-6-13V15Z" />
+          </svg>
+          <span translate="no" data-clinic-name>Enamel House</span>
+        </span>
+        <button class="button button-line" id="menu-close" type="button">Close</button>
+      </div>
+      <nav class="menu-links" aria-label="Pages">
+        <a href="./index.html">Home</a>
+        <a href="./teeth-alignment.html">Teeth alignment</a>
+        <a href="./implants.html">Implants</a>
+        <a href="./root-canal.html">Root canal</a>
+        <a href="./index.html#prices">Prices</a>
+        <a href="./index.html#visit">Visit</a>
+      </nav>
+      <button class="button button-main" type="button" data-book>Book a visit</button>
+    </dialog>

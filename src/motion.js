@@ -11,7 +11,7 @@ const HOLD = 0.04; // a short rest at each end of the stage before it starts or 
 export function startMotion({ stageSection, treatment, closingPlace, onArrive }) {
   gsap.registerPlugin(ScrollTrigger);
 
-  const lenis = new Lenis({ lerp: 0.16, anchors: true });
+  const lenis = new Lenis({ lerp: 0.16 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -35,6 +35,21 @@ export function startMotion({ stageSection, treatment, closingPlace, onArrive })
       treatment.set(p);
     });
 
+    // Holding the stage makes the page longer, so links are aimed again: "Treatments" goes
+    // to the start of the stage, and a page opened at a section lands on it.
+    const toStage = (e) => {
+      if (!e.target.closest('a[href="#treatments"]')) return;
+      e.preventDefault();
+      lenis.scrollTo(pin.start, { immediate: true, force: true });
+      history.pushState(null, '', '#treatments');
+    };
+    document.addEventListener('click', toStage);
+    ScrollTrigger.refresh();
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target) {
+      lenis.scrollTo(target === stageSection ? pin.start : target, { immediate: true, force: true });
+    }
+
     gsap.fromTo(
       closingPlace,
       { scale: 0.7, yPercent: -22 },
@@ -52,6 +67,7 @@ export function startMotion({ stageSection, treatment, closingPlace, onArrive })
       },
     );
     return () => {
+      document.removeEventListener('click', toStage);
       treatment.setDrive(null);
       onArrive(1);
     };
