@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { config } from '../src/config.js';
+import { groups, upperRow, lowerRow, toothName, NOT_SURE } from '../src/teeth.js';
+import {
+  freeDays, readIndianMobile, readName, furthestStep, buildMessage, whatsappLink, slotLabel,
+} from '../src/booking-logic.js';
+
+const HOUR = 3600000;
+const answers = {
+  tooth: 't36', feel: 'Sharp', since: 'Weeks', flags: 'No',
+  slot: Date.parse('2030-01-02T11:30:00+05:30'), name: ' Asha  Rao ', phone: '098765 43210',
+};
+const before = Date.parse('2030-01-01T00:00:00+05:30');
+
+test('28 teeth with the right names', () => {
+  const ids = groups.flatMap((g) => g.teeth.map((t) => t.id));
+  assert.equal(new Set(ids).size, 28);
+  assert.deepEqual([...upperRow, ...lowerRow].sort(), ids.sort());
+  assert.equal(toothName('t36'), 'Lower left first molar');
+  assert.equal(toothName('t11'), 'Upper right central incisor');
+});
+
+test('slots are always in the future, in opening hours and never on a closed day', () => {
+  const start = Date.parse('2026-12-28T00:00:00Z');
+  for (let h = 0; h < 24 * 21; h++) {
+    const now = start + h * HOUR;
+    const days = freeDays(config, now);
+    assert.equal(days.length, config.sampleSlots.daysToShow);
+    for (const slot of days.flatMap((d) => d.slots)) {
+      assert.ok(slot >= now + HOUR);
+      const ist = new Date(slot + 5.5 * HOUR);
+      const hours = config.openingTimes[ist.getUTCDay()];
+      assert.ok(hours, 'clinic is open that day');
+      const hhmm = ist.toISOString().slice(11, 16);
+      assert.ok(hhmm >= hours.open && hhmm < hours.close);
+    }
+  }
+});
+
+test('a slot reads as the Indian time it stands for', () => {
+  assert.equal(slotLabel(answers.slot), 'Wednesday 2 January, 11:30 am');
+});
+
+test('Indian mobile numbers', () => {
+  for (const ok of ['9876543210', '98765 43210', '+91 98765-43210', '09876543210', '919876543210', '00919876543210']) {
+    assert.equal(readIndianMobile(ok).value, '+91 98765 43210', ok);
+  }
+  for (const bad of ['', '12345', '5876543210', '98765432101', '+1 415 555 0100', '98765abcde']) {
+    assert.ok(readIndianMobile(bad).error, bad);
+  }
+});
+
+test('names in any script, but not blanks or digits', () => {
+  assert.equal(readName(' आशा  राव ').value, 'आशा राव');
+  assert.ok(readName('   ').error);
+  assert.ok(readName('123').error);
+});
+
+test('only a clear No passes the safety question', () => {
+  assert.equal(furthestStep(answers, before), 5);
+  assert.equal(furthestStep({ ...answers, flags: 'Yes' }, before), 3);
+  assert.equal(furthestStep({ ...answers, flags: 'Not sure' }, before), 3);
+  assert.equal(furthestStep(answers, answers.slot + 1), 3, 'a slot that has passed');
+});
+
+test('message and link', () => {
+  const message = buildMessage('Enamel House', answers);
+  assert.match(message, /Tooth: Lower left first molar\n/);
+  assert.match(message, /Name: Asha Rao\n/);
+  assert.match(buildMessage('Enamel House', { ...answers, tooth: NOT_SURE }), /Tooth: Not sure\n/);
+  assert.equal(whatsappLink('', message), '');
+  assert.equal(whatsappLink('12345', message), '');
+  const url = new URL(whatsappLink('+91 98765 43210', message));
+  assert.equal(url.origin + url.pathname, 'https://wa.me/919876543210');
+  assert.equal(url.searchParams.get('text'), message);
+});

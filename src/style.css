@@ -1,0 +1,489 @@
+:root {
+  --gum: #ffd6dc;
+  --rose: #cb7087; /* larger shapes only, never small text */
+  --wine: #4a1528;
+  --enamel: #fbfaf7;
+  --dye: #c4006a; /* the chosen tooth and its name, nothing else */
+  --line: color-mix(in srgb, var(--wine) 50%, var(--enamel));
+  --side: clamp(1rem, 4.5vw, 4rem);
+  --bar: 4.25rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--gum);
+  color: var(--wine);
+  font: 400 1.0625rem/1.45 'Anek Latin', system-ui, sans-serif;
+  overflow-x: clip;
+}
+::selection {
+  background: var(--wine);
+  color: var(--enamel);
+}
+:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
+}
+h2:focus {
+  outline: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Controls ---- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1.5px solid var(--wine);
+  border-radius: 6px;
+  background: var(--wine);
+  color: var(--enamel);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.button-main {
+  width: 100%;
+  min-height: 3.5rem;
+  font-size: 1.1875rem;
+}
+.button-line,
+.button-quiet {
+  background: transparent;
+  color: var(--wine);
+}
+.button-quiet {
+  border-color: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.label {
+  display: block;
+  font-weight: 500;
+}
+.field {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  margin-top: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  border: 1.5px solid var(--wine);
+  border-radius: 6px;
+  background: var(--enamel);
+}
+@media (hover: hover) {
+  .button:not(.button-line, .button-quiet):hover {
+    background: color-mix(in srgb, var(--wine) 86%, var(--enamel));
+  }
+  .button-line:hover {
+    background: color-mix(in srgb, var(--wine) 8%, transparent);
+  }
+  .button-quiet:hover {
+    text-decoration-thickness: 2px;
+  }
+  .choice[aria-pressed='false']:hover {
+    border-color: var(--wine);
+  }
+}
+
+/* ---- First screen, phone first ---- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--bar);
+  padding-inline: var(--side);
+  background: var(--gum);
+}
+.brand {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.is-booking #book {
+  visibility: hidden;
+}
+main {
+  flex: 1;
+}
+.headline {
+  padding: 0.5rem var(--side) 0;
+  font-size: clamp(2.5rem, 12.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.mouth {
+  position: relative;
+  width: min(100% - 1rem, 30rem, 100svh - 14rem);
+  min-width: 17rem;
+  margin: 1rem auto 0;
+}
+.stage {
+  aspect-ratio: 1;
+}
+.side {
+  position: absolute;
+  top: -0.75rem;
+  font-size: 0.9375rem;
+  pointer-events: none;
+}
+.side-right {
+  left: 0.5rem;
+}
+.side-left {
+  right: 0.5rem;
+}
+.choose {
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 0.75rem var(--side) 3rem;
+}
+.tooth-name {
+  min-height: 1.2em;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.tooth-name.is-chosen {
+  color: var(--dye);
+}
+.choose .label {
+  margin-top: 1rem;
+}
+.actions {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.foot {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem var(--side) 2rem;
+  font-size: 0.875rem;
+}
+.foot p {
+  max-width: 70ch;
+}
+.foot a {
+  padding-block: 0.9rem; /* taller to tap, without moving the text */
+}
+.noscript {
+  padding: 0 var(--side) 2rem;
+}
+
+/* ---- The 2D mouth ---- */
+.mouth2d {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mouth2d:active {
+  cursor: grabbing;
+}
+.gum {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 62;
+  stroke-linecap: round;
+}
+.palate {
+  fill: color-mix(in srgb, var(--rose) 45%, var(--gum));
+}
+.tongue {
+  fill: color-mix(in srgb, var(--rose) 70%, var(--gum));
+}
+.tooth {
+  cursor: pointer;
+  outline: none;
+}
+.crown {
+  transition: transform 240ms var(--ease);
+}
+.enamel {
+  fill: var(--enamel);
+  transition: fill 180ms linear;
+}
+.groove {
+  fill: none;
+  stroke: color-mix(in srgb, var(--rose) 45%, var(--enamel));
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.tooth[aria-checked='true'] .crown {
+  transform: translateY(-6px) scale(1.07);
+}
+.tooth[aria-checked='true'] .enamel {
+  fill: var(--dye);
+}
+.tooth:focus-visible .enamel {
+  stroke: var(--wine);
+  stroke-width: 3.5;
+}
+
+/* ---- Booking ---- */
+.booking {
+  min-height: calc(100svh - var(--bar));
+  background: var(--enamel);
+}
+.is-booking .choose {
+  display: none;
+}
+/* Out of sight but still the page heading for screen readers. */
+.is-booking .headline {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.booking-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 1rem var(--side) 3rem;
+}
+.booking-top {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.progress {
+  flex: 1;
+}
+.progress p {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.bars {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 4px;
+  margin-top: 0.25rem;
+}
+.bars span {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gum);
+}
+.bars .done {
+  background: var(--wine);
+}
+.booking-tooth {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+}
+.booking-tooth .button {
+  padding-inline: 0;
+}
+.booking h2 {
+  margin-top: 0.75rem;
+  font-size: clamp(1.875rem, 8vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.choices {
+  display: grid;
+  gap: 0.625rem;
+}
+.choice {
+  min-height: 3.5rem;
+  padding: 0.625rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: var(--enamel);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.choice[aria-pressed='true'] {
+  border-color: var(--wine);
+  background: var(--wine);
+  color: var(--enamel);
+}
+.days,
+.times {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.days .choice,
+.times .choice {
+  padding-inline: 0.25rem;
+  font-size: 1rem;
+  text-align: center;
+}
+.date {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+.summary {
+  border-top: 1px solid var(--line);
+}
+.summary div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.3;
+}
+.summary dd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+form {
+  display: grid;
+  gap: 1rem;
+}
+.error {
+  margin-top: 0.375rem;
+  font-weight: 500;
+}
+.error:empty,
+[role='status']:empty {
+  display: none;
+}
+[aria-invalid='true'] {
+  border-width: 3px;
+}
+.message {
+  resize: vertical;
+  line-height: 1.4;
+}
+.lead {
+  font-size: 1.1875rem;
+}
+.note {
+  padding: 0.875rem 1rem;
+  border-radius: 6px;
+  background: var(--gum);
+}
+
+/* ---- Phones show one thing at a time; laptops keep the mouth beside the booking ---- */
+@media (max-width: 899px) {
+  .is-booking .mouth {
+    display: none;
+  }
+}
+@media (min-width: 900px) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .headline {
+    padding-top: clamp(1.5rem, 8svh, 6rem);
+    padding-right: 1rem;
+    font-size: clamp(3.5rem, 6.2vw, 6rem);
+  }
+  .choose {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-top: 2rem;
+  }
+  .choose > * {
+    max-width: 27rem;
+  }
+  .mouth {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--bar) + 1rem);
+    width: min(100% - 4rem, 100svh - 14rem, 44rem);
+    margin-block: 1rem 2rem;
+  }
+  .booking {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+  .booking-inner {
+    max-width: none;
+    margin: 0;
+    padding-block: 2rem 4rem;
+  }
+  .booking-inner > * {
+    max-width: 34rem;
+  }
+  .foot {
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+  }
+  .foot p:last-child {
+    justify-self: end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crown,
+  .enamel {
+    transition: none;
+  }
+}
