@@ -53,6 +53,28 @@ export function freeDays({ openingTimes, sampleSlots }, now = Date.now()) {
   return days;
 }
 
+// "Monday to Friday", "10 am to 8 pm": days in a row with the same times share a line.
+export function openingRows(openingTimes) {
+  const clock = (hhmm) => {
+    const [h, m] = hhmm.split(':').map(Number);
+    return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`;
+  };
+  const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const rows = [];
+  for (const i of [1, 2, 3, 4, 5, 6, 0]) {
+    const hours = openingTimes[i];
+    const time = hours ? `${clock(hours.open)} to ${clock(hours.close)}` : 'Closed';
+    const last = rows.at(-1);
+    if (last?.time === time) last.to = names[i];
+    else rows.push({ from: names[i], to: names[i], time });
+  }
+  return rows.map(({ from, to, time }) => [from === to ? from : `${from} to ${to}`, time]);
+}
+
+// ---- Money ----
+export const rupees = (amount) => `₹${amount.toLocaleString('en-IN')}`;
+export const priceRange = ({ from, to }) => `${rupees(from)} to ${rupees(to)}`;
+
 // ---- Name and phone ----
 export function readIndianMobile(text) {
   let digits = text.replace(/\D/g, '');

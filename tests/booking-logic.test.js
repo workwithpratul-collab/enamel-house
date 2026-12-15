@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { config } from '../src/config.js';
+import { scenes, stageAt, treatments } from '../src/treatments.js';
 import { groups, upperRow, lowerRow, toothName, NOT_SURE } from '../src/teeth.js';
 import {
-  freeDays, readIndianMobile, readName, furthestStep, stepsFor, answerRows, NO_PAIN, buildMessage, whatsappLink, slotLabel,
+  openingRows, priceRange, freeDays, readIndianMobile, readName, furthestStep, stepsFor, answerRows, NO_PAIN, buildMessage, whatsappLink, slotLabel,
 } from '../src/booking-logic.js';
 
 const HOUR = 3600000;
@@ -40,6 +41,28 @@ test('slots are always in the future, in opening hours and never on a closed day
 
 test('a slot reads as the Indian time it stands for', () => {
   assert.equal(slotLabel(answers.slot), 'Wednesday 2 January, 11:30 am');
+});
+
+test('opening times read in plain words', () => {
+  assert.deepEqual(openingRows(config.openingTimes), [
+    ['Monday to Friday', '10 am to 8 pm'],
+    ['Saturday', '10 am to 5 pm'],
+    ['Sunday', 'Closed'],
+  ]);
+  assert.equal(openingRows([null, { open: '09:30', close: '12:00' }])[0][1], '9:30 am to 12 pm');
+});
+
+test('every treatment has a price, in Indian digits', () => {
+  for (const t of treatments) assert.ok(config.prices[t.id], t.id);
+  assert.equal(priceRange({ from: 38000, to: 120000 }), '₹38,000 to ₹1,20,000');
+});
+
+test('the slider always has a stage, and every stage can be reached', () => {
+  for (const mode of Object.keys(scenes)) {
+    const seen = new Set();
+    for (let p = 0; p <= 1000; p++) seen.add(stageAt(mode, p / 1000).name);
+    assert.deepEqual([...seen], scenes[mode].stages.map((s) => s.name));
+  }
 });
 
 test('Indian mobile numbers', () => {

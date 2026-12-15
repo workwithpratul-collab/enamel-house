@@ -45,6 +45,244 @@
           </div>
         </div>
       </section>
+
+      <!-- Medical text below: to be checked by the clinic's dentist. -->
+      <section class="worries" data-tone="enamel" aria-labelledby="worries-title">
+        <h2 class="sr-only" id="worries-title">Before you book</h2>
+
+        <div class="worry">
+          <h3>
+            <button type="button" aria-expanded="true" aria-controls="worry-who">
+              Who will treat me?
+            </button>
+          </h3>
+          <div class="worry-answer" id="worry-who">
+            <p class="worry-text">
+              You will know your dentist’s name, degree and registration number before you sit down.
+              You can look the number up yourself.
+            </p>
+            <div class="worry-picture plate">
+              <svg class="plate-mark" viewBox="0 0 38 42" aria-hidden="true">
+                <path fill="currentColor" d="M19 1 36 15v13c0 7-2 13-6 13-5 0-4-12-11-12S13 41 8 41c-4 0-6-6-6-13V15Z" />
+              </svg>
+              <p class="plate-name">Dr [dentist’s name]</p>
+              <p>[Degree and speciality]</p>
+              <p>Registration number [from the State Dental Council]</p>
+              <p class="picture-label">Placeholder. The clinic adds its own dentist.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="worry">
+          <h3>
+            <button type="button" aria-expanded="false" aria-controls="worry-clean">
+              Is it clean?
+            </button>
+          </h3>
+          <div class="worry-answer" id="worry-clean" hidden>
+            <p class="worry-text">
+              Every set of instruments is sterilised, sealed in a pouch and opened in front of you.
+              If a seal is broken, ask for another set.
+            </p>
+            <figure class="worry-picture">
+              <img
+                src="./images/tray.jpg"
+                width="1280"
+                height="960"
+                loading="lazy"
+                alt="Illustration of a mirror, a probe and tweezers sealed in a clear pouch on a steel tray"
+              />
+              <figcaption class="picture-label">Illustration</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="worry">
+          <h3>
+            <button type="button" aria-expanded="false" aria-controls="worry-cost">
+              What will it cost?
+            </button>
+          </h3>
+          <div class="worry-answer" id="worry-cost" hidden>
+            <p class="worry-text">
+              You get a written plan with the price of each step before anything starts. If the plan
+              has to change, we stop and ask you first.
+            </p>
+            <div class="worry-picture plan">
+              <div class="plan-paper">
+                <p class="plan-title">Your plan</p>
+                <p>Lower left first molar</p>
+                <dl id="plan-lines"></dl>
+                <p class="plan-sign">Nothing starts until you sign here.</p>
+              </div>
+              <p class="picture-label">Sample plan and prices</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="worry">
+          <h3>
+            <button type="button" aria-expanded="false" aria-controls="worry-hurt">
+              Will it hurt?
+            </button>
+          </h3>
+          <div class="worry-answer" id="worry-hurt" hidden>
+            <p class="worry-text">
+              You will feel a small pinch when we numb the area, then mostly pressure. It can be sore
+              for a day or two afterwards. Raise your hand at any point and we stop.
+            </p>
+            <div class="worry-picture hand">
+              <svg viewBox="0 0 300 340" aria-hidden="true">
+                <path
+                  d="M92 190V78M134 176V40M176 178V50M216 194V86M92 190C92 190 58 152 42 168C30 182 66 224 88 258C104 284 128 296 160 296C204 296 216 262 216 214"
+                />
+                <path class="palm" d="M92 150H216V214C216 262 204 296 160 296C128 296 104 284 88 258C66 224 30 182 42 168C58 152 92 190 92 190Z" />
+              </svg>
+              <p class="hand-words">Hand up.<br />We stop.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        India's National Dental Commission issued an advisory on 14 October 2026 that flags
+        publishing patient testimonials and before and after photos. The clinic must decide
+        before real ones are added here. showTestimonials in config.js hides this section.
+      -->
+      <section class="voice" data-tone="gum" data-testimonials aria-labelledby="voice-title">
+        <h2 class="sr-only" id="voice-title">What patients say</h2>
+        <p class="voice-line">A patient’s own words go here.</p>
+        <p class="voice-by">
+          <span>[First name]</span><span>[Treatment]</span><span>[Month]</span>
+          <span class="voice-label">Sample layout</span>
+        </p>
+      </section>
+
+      <section
+        class="treat"
+        id="treatments"
+        data-tone="wine"
+        data-scene="align"
+        aria-labelledby="treat-title"
+      >
+        <h2 class="sr-only" id="treat-title">Straighten it. Replace it. Save it.</h2>
+        <div class="treat-choices" role="group" aria-label="Treatment">
+          <button type="button" data-mode="align" aria-pressed="true">
+            Straighten it. <span>Teeth alignment</span>
+          </button>
+          <button type="button" data-mode="implant" aria-pressed="false">
+            Replace it. <span>Implant</span>
+          </button>
+          <button type="button" data-mode="root" aria-pressed="false">
+            Save it. <span>Root canal</span>
+          </button>
+        </div>
+        <div class="treat-place" data-place="treatment"></div>
+        <div class="treat-words">
+          <p class="stage-name" data-stage-name></p>
+          <p class="stage-text" data-stage-text></p>
+          <a class="button button-line" data-treatment-link href="./teeth-alignment.html">
+            See how alignment works
+          </a>
+        </div>
+        <div class="treat-slider">
+          <div class="slider">
+            <div class="marks" data-marks aria-hidden="true"></div>
+            <input type="range" min="0" max="1000" value="0" data-slider aria-label="Stage" />
+          </div>
+          <p>Drag to go forwards or back. An illustration, not a prediction of your result.</p>
+        </div>
+      </section>
+
+      <section class="prices" id="prices" data-tone="gum" aria-labelledby="prices-title">
+        <div class="prices-top">
+          <h2 id="prices-title">Know the price first.</h2>
+          <p>Sample prices. Yours is written down after the first visit, before you decide.</p>
+        </div>
+        <ul class="price-list" id="price-list"></ul>
+        <div class="prices-side">
+          <div class="price-map" id="price-map"></div>
+        </div>
+      </section>
+
+      <section class="visit" id="visit" data-tone="gum" aria-labelledby="visit-title">
+        <figure class="room">
+          <img
+            src="./images/room.jpg"
+            width="1672"
+            height="941"
+            loading="lazy"
+            alt="Illustration of a treatment room with pink walls, a wine coloured dental chair and a large window"
+          />
+          <figcaption class="picture-label">Illustration</figcaption>
+        </figure>
+        <div class="visit-panel">
+          <h2 id="visit-title">Come and sit down first.</h2>
+          <dl class="times-list" id="opening-times"></dl>
+          <p>
+            [Clinic address, nearest landmark, parking and step-free entry go here.]
+          </p>
+          <div class="contact" data-contact></div>
+        </div>
+        <p class="visit-note">
+          Four chairs. If you are nervous, ask for the first visit of the morning, when it is
+          quietest.
+        </p>
+      </section>
+
+      <!-- Medical text below: to be checked by the clinic's dentist. -->
+      <section class="shy" data-tone="enamel" aria-labelledby="shy-title">
+        <div class="shy-title">
+          <svg viewBox="0 0 220 360" aria-hidden="true">
+            <path d="M32 104C32 50 66 22 110 22S190 52 190 98C190 160 110 158 110 236" />
+            <path fill="currentColor" d="M110 264l34 27v26c0 14-4 26-12 26-10 0-8-24-22-24s-12 24-22 24c-8 0-12-12-12-26v-26Z" />
+          </svg>
+          <h2 id="shy-title">Questions people are shy to ask.</h2>
+        </div>
+        <div class="shy-list">
+          <article>
+            <h3>I’m scared of the injection. Can I say so?</h3>
+            <p>
+              Please do, before we start. We put a numbing gel on first and go slowly. You can stop us
+              at any time.
+            </p>
+          </article>
+          <article>
+            <h3>What if I can’t pay for it all at once?</h3>
+            <p>
+              Tell us at the first visit. We write down what is urgent and what can wait, with a price
+              beside each, and you choose.
+            </p>
+          </article>
+          <article>
+            <h3>Why can’t you finish it in one visit?</h3>
+            <p>
+              Sometimes we can. A root canal may need time to settle between visits, and a crown has to
+              be made to fit. We tell you the number of visits before you start.
+            </p>
+          </article>
+          <article>
+            <h3>My child won’t open their mouth. Should we still come?</h3>
+            <p>
+              Yes. The first visit can be a ride in the chair and counting teeth. Nobody is held down
+              or told off.
+            </p>
+          </article>
+          <article>
+            <h3>I missed my appointment. Will you be annoyed?</h3>
+            <p>
+              No. Pick another time. If you are halfway through a treatment, come soon, because a
+              half-finished tooth can get worse.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="closing studio" data-tone="clear" aria-labelledby="closing-title">
+        <h2 id="closing-title">Which tooth is it?</h2>
+        <div class="closing-place" id="closing-place" data-place="mouth"></div>
+        <button class="button button-main" type="button" data-book>Book a visit</button>
+      </section>
     </main>
 
     <!-- include footer -->

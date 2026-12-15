@@ -1,0 +1,1088 @@
+/* The sections below the first screen. Each has its own composition. */
+
+section h2 {
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* A small plain label on anything that is not a real photo, person or price. */
+.picture-label {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  margin: 0;
+  padding: 0.3rem 0.625rem 0.2rem;
+  border-radius: 6px;
+  background: var(--enamel);
+  color: var(--wine);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+/* ---- The header sits on top of every section and takes its colour ---- */
+.top {
+  position: sticky;
+  top: 0;
+  transition:
+    background-color 200ms linear,
+    color 200ms linear;
+}
+.top[data-tone='enamel'] {
+  background: var(--enamel);
+}
+.top[data-tone='gum'] {
+  background: var(--gum);
+}
+.top[data-tone='wine'] {
+  background: var(--wine);
+  color: var(--enamel);
+}
+.top[data-tone='wine'] .button:not(.button-quiet, .button-line) {
+  background: var(--enamel);
+  color: var(--wine);
+}
+
+/* ---- Four worries: open and close rows on a phone ---- */
+.worries {
+  position: relative;
+  padding: 1.5rem var(--side) 3rem;
+  background: var(--enamel);
+}
+.worry {
+  border-bottom: 1px solid var(--line);
+}
+.worry h3 {
+  font: inherit;
+}
+.worry button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 1rem 2.5rem 0.875rem 0;
+  border: 0;
+  background: none;
+  font-size: clamp(1.75rem, 8.4vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: left;
+  cursor: pointer;
+}
+.worry button::before,
+.worry button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  width: 1.25rem;
+  height: 2.5px;
+  background: currentColor;
+}
+.worry button[aria-expanded='false']::after {
+  transform: rotate(90deg);
+}
+.worry-answer {
+  padding-bottom: 1.5rem;
+}
+.worry-text {
+  max-width: 34ch;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.worry-picture {
+  position: relative;
+  display: grid;
+  min-height: 19rem;
+  margin: 1.25rem calc(-1 * var(--side)) 0;
+  overflow: hidden;
+}
+.worry-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The dentist's door plate. */
+.plate {
+  align-content: end;
+  padding: 2rem var(--side) 4.5rem;
+  background: var(--wine);
+  color: var(--enamel);
+  font-size: 1.125rem;
+}
+.plate-mark {
+  position: absolute;
+  top: -12%;
+  right: -8%;
+  height: 92%;
+  color: color-mix(in srgb, var(--wine-light) 55%, var(--wine));
+}
+.plate p:not(.picture-label) {
+  position: relative;
+}
+.plate .plate-name {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.25rem, 9.6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.plate .picture-label {
+  right: auto;
+  left: var(--side);
+}
+
+/* The written plan, a sheet of paper lying on gum and cut off by the edge. */
+.plan {
+  align-items: end;
+  padding: 2rem var(--side) 0;
+  background: var(--shade);
+}
+.plan-paper {
+  width: min(100%, 30rem);
+  margin-inline: auto;
+  padding: 1.5rem 1.5rem 3.5rem;
+  background: var(--enamel);
+}
+.plan-title {
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.plan-paper dl {
+  margin-top: 1.25rem;
+}
+.plan-paper dl div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.1875rem;
+  font-variant-numeric: tabular-nums;
+}
+.plan-paper .plan-total {
+  border-top-width: 3px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.plan-sign {
+  margin-top: 2.5rem;
+  padding-top: 0.375rem;
+  border-top: 1px solid currentColor;
+}
+
+.plan .picture-label {
+  background: var(--wine);
+  color: var(--enamel);
+}
+
+/* The raised hand. */
+.hand {
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  padding-left: var(--side);
+  background: var(--rose);
+}
+.hand svg {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  min-height: 18rem;
+  margin-bottom: -1rem;
+}
+.hand path {
+  fill: none;
+  stroke: var(--gum);
+  stroke-width: 38;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hand .palm {
+  fill: var(--gum);
+  stroke-width: 20;
+}
+.hand-words {
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 1;
+  padding-bottom: 1.5rem;
+  font-size: clamp(2.25rem, 10vw, 5rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+/* ---- One line of a patient's words, edge to edge ---- */
+.voice {
+  padding: 5rem var(--side) 4.5rem;
+  background: var(--gum);
+}
+.voice-line {
+  font-size: clamp(4rem, 20vw, 9rem);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+}
+.voice-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin-top: 2rem;
+  font-size: 1.125rem;
+}
+.voice-label {
+  font-weight: 600;
+}
+
+/* ---- The treatment stage ---- */
+.treat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 1rem 0 2.5rem;
+  scroll-margin-top: var(--bar);
+  background:
+    radial-gradient(90% 32% at 50% 46%, var(--wine-light), transparent 100%),
+    linear-gradient(to bottom, var(--wine) 55%, var(--wine-shade) 100%) var(--wine);
+  color: var(--enamel);
+}
+.treat-choices {
+  position: relative;
+  z-index: 2;
+  padding-inline: var(--side);
+}
+.treat-choices button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0 0;
+  border: 0;
+  background: none;
+  color: color-mix(in srgb, var(--enamel) 62%, var(--wine));
+  font-size: clamp(2.5rem, 12vw, 4rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-align: left;
+  cursor: pointer;
+  transition: color 200ms linear;
+}
+.treat-choices button span {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.treat-choices button[aria-pressed='true'] {
+  color: var(--enamel);
+}
+.treat-choices button[aria-pressed='true'] span {
+  font-weight: 600;
+}
+.treat-place {
+  position: relative;
+  flex: 1;
+  min-height: min(36svh, 90vw);
+}
+.treat-place .scene {
+  position: absolute;
+  inset: 0;
+}
+.treatment2d {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.treat-words,
+.treat-slider {
+  padding-inline: var(--side);
+}
+.treat-words {
+  display: grid;
+  order: 2;
+  justify-items: start;
+}
+.treat-slider {
+  order: 1;
+  font-size: 0.9375rem;
+}
+.stage-name {
+  font-size: clamp(2.5rem, 11vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.stage-text {
+  min-height: 4.2em;
+  margin-top: 0.5rem;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+.treat-words {
+  margin-top: 1.25rem;
+}
+
+/* The slider: a line, its stages, and a handle big enough for a thumb. */
+.slider {
+  position: relative;
+  height: 3.5rem;
+  --thumb: 2.75rem;
+}
+.slider::before,
+.slider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--thumb) / 2);
+  right: calc(var(--thumb) / 2);
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.slider::after {
+  display: none;
+}
+.marks {
+  position: absolute;
+  inset: 0 calc(var(--thumb) / 2);
+}
+.marks span {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--at) * 100%);
+  width: 2px;
+  height: 1rem;
+  margin: -0.5rem 0 0 -1px;
+  background: currentColor;
+}
+.slider input {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.slider input:active {
+  cursor: grabbing;
+}
+.slider input::-webkit-slider-runnable-track {
+  height: var(--thumb);
+}
+.slider input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+  -webkit-appearance: none;
+}
+.slider input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+.slider input:focus-visible {
+  outline-offset: 0;
+  border-radius: 6px;
+}
+
+/* The flat drawings used without 3D. */
+.treatment2d .flat-gum {
+  fill: var(--rose);
+}
+.treatment2d .enamel {
+  stroke: color-mix(in srgb, var(--rose) 45%, var(--enamel));
+  stroke-width: 1.5;
+}
+.treatment2d .dentine {
+  fill: #ead0a9;
+}
+.treatment2d .hollow {
+  fill: #5a2438;
+}
+.treatment2d .tissue {
+  fill: var(--dye);
+}
+.treatment2d .filling {
+  fill: #e58a9c;
+}
+.treatment2d .metal {
+  fill: #aeb4bc;
+}
+.treatment2d .metal-line {
+  fill: none;
+  stroke: #6e747c;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ---- Prices ---- */
+.prices {
+  padding: 5rem var(--side) 4rem;
+  background: var(--gum);
+}
+.prices h2 {
+  font-size: clamp(3.25rem, 15.6vw, 8rem);
+}
+.prices-top p {
+  max-width: 36ch;
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+.price-list {
+  margin-top: 2.5rem;
+  border-top: 2px solid currentColor;
+}
+.price-list li {
+  border-bottom: 1px solid var(--line);
+}
+.price-list h3 {
+  font: inherit;
+}
+.price-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 1rem 0 0.75rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.price-name {
+  grid-column: 1 / 3;
+  font-size: clamp(2rem, 9.4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.price-range {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.price-detail {
+  padding: 0.25rem 0 1.5rem;
+}
+.price-words {
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+.price-where {
+  margin-top: 0.25rem;
+}
+.price-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+}
+.price-map {
+  width: min(100%, 17rem);
+  margin: 1.25rem auto 0;
+}
+.map {
+  display: block;
+  width: 100%;
+}
+.prices-side > .price-map {
+  display: none;
+}
+
+/* ---- The clinic: a full-width picture with a panel lying over its edge ---- */
+.visit {
+  background: var(--gum);
+}
+.room {
+  position: relative;
+  margin: 0;
+}
+.room img {
+  display: block;
+  width: 100%;
+  height: clamp(20rem, 60svh, 34rem);
+  object-fit: cover;
+  object-position: 52% 50%;
+}
+.room .picture-label {
+  top: 1rem;
+  bottom: auto;
+}
+.visit-panel {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 2 * var(--side));
+  margin: -5rem auto 0;
+  padding: 1.75rem 1.25rem;
+  background: var(--enamel);
+}
+.visit h2 {
+  font-size: clamp(2.5rem, 11.5vw, 4.5rem);
+}
+.times-list {
+  margin-block: 1.5rem 1rem;
+}
+.times-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.1875rem;
+}
+.times-list dd {
+  font-weight: 600;
+}
+.contact {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+.missing {
+  padding: 0.75rem 1rem 0.625rem;
+  border: 1.5px dashed currentColor;
+  border-radius: 6px;
+}
+.visit-note {
+  max-width: 24ch;
+  padding: 2rem var(--side) 4rem;
+  font-size: clamp(1.5rem, 6.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* ---- Shy questions ---- */
+.shy {
+  padding: 5rem var(--side);
+  background: var(--enamel);
+}
+.shy-title {
+  position: relative;
+}
+/* A question mark as tall as the screen, with the clinic's mark for its dot. */
+.shy-title svg {
+  position: absolute;
+  top: -3rem;
+  right: -1rem;
+  height: 20rem;
+  color: var(--gum);
+}
+.shy-title path:first-child {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 42;
+}
+.shy h2 {
+  position: relative;
+  font-size: clamp(3rem, 14vw, 7rem);
+}
+.shy-list {
+  display: grid;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+.shy h3 {
+  font-size: clamp(1.625rem, 7.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.shy article p {
+  max-width: 46ch;
+  margin-top: 0.75rem;
+  font-size: 1.1875rem;
+}
+
+/* ---- Closing: the studio again, with the mouth in the middle ---- */
+.closing {
+  position: relative;
+  padding: 5rem var(--side) 3rem;
+  overflow: clip;
+  background:
+    radial-gradient(60% 50% at 50% 48%, var(--light), transparent 100%),
+    linear-gradient(to bottom, var(--gum) 45%, var(--shade) 100%) var(--gum);
+}
+.closing h2 {
+  font-size: clamp(3.5rem, 17.4vw, 14rem);
+  line-height: 0.84;
+  text-align: center;
+}
+.closing-place {
+  position: relative;
+  z-index: 1;
+  height: min(56svh, 112vw);
+  margin: -0.5rem calc(-1 * var(--side)) 0.75rem;
+}
+.closing .button-main {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- Footer ---- */
+.foot {
+  display: block;
+  padding: 3.5rem var(--side) 6rem; /* room for the phone bar */
+  background: var(--wine);
+  color: var(--enamel);
+  font-size: 1rem;
+}
+.foot-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.16em;
+  font-size: 14.2vw;
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.foot-mark svg {
+  height: 0.82em;
+  width: auto;
+  flex: none;
+}
+.foot-parts {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.foot-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.5rem;
+}
+.foot-links a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  font-size: 1.1875rem;
+}
+.foot .contact {
+  margin: 0;
+}
+.foot .contact .button {
+  border-color: var(--enamel);
+}
+.foot-small {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* ---- The phone bar ---- */
+.bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 9;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem var(--side) calc(0.5rem + env(safe-area-inset-bottom));
+  background: var(--enamel);
+  border-top: 1px solid var(--line);
+  visibility: hidden;
+  transform: translateY(100%);
+  transition:
+    transform 260ms var(--ease),
+    visibility 0s 260ms;
+}
+.past-first .bar {
+  visibility: visible;
+  transform: none;
+  transition: transform 260ms var(--ease);
+}
+
+@media (hover: hover) {
+  .worry button[aria-expanded='false']:hover,
+  .treat-choices button:hover {
+    color: inherit;
+    opacity: 1;
+  }
+  .price-row:hover .price-name {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+}
+
+/* ---- Tablet ---- */
+@media (min-width: 600px) {
+  .foot-parts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .visit-panel {
+    width: min(34rem, 100% - 2 * var(--side));
+    margin-left: var(--side);
+    padding: 2.5rem;
+  }
+  .price-detail {
+    display: grid;
+    grid-template-columns: 1fr 14rem;
+    gap: 2rem;
+  }
+  .price-detail[hidden] {
+    display: none !important;
+  }
+}
+
+/* ---- Laptop ---- */
+@media (min-width: 900px) {
+  .bar {
+    display: none;
+  }
+
+  /* A tall list of questions on the left. The one being answered is large. */
+  .worries {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: max(40rem, 100svh);
+    padding: calc(var(--bar) + 1rem) 50% 2rem var(--side);
+  }
+  .worry {
+    border: 0;
+  }
+  .worry button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem 0.375rem 0;
+    color: color-mix(in srgb, var(--wine) 72%, var(--enamel));
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+  }
+  .worry button::before,
+  .worry button::after {
+    display: none;
+  }
+  .worry button[aria-expanded='true'] {
+    padding-block: 1.25rem 1rem;
+    color: var(--wine);
+    font-size: clamp(4.25rem, 8.2vw, 9rem);
+    letter-spacing: -0.055em;
+    cursor: default;
+  }
+  .worry-answer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 52%;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--bar) + 1rem) 0 0;
+  }
+  .worry-text {
+    max-width: 40ch;
+    padding-right: var(--side);
+    font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  }
+  .worry-picture {
+    flex: 1;
+    min-height: 0;
+    margin: 2rem 0 0;
+  }
+  .worry-picture img {
+    position: absolute;
+    inset: 0;
+  }
+  .plate {
+    padding: 2.5rem 2.5rem 5rem;
+    font-size: 1.25rem;
+  }
+  .plate .plate-name {
+    font-size: clamp(3rem, 4.6vw, 5rem);
+  }
+  .plate .picture-label {
+    left: 2.5rem;
+    bottom: 1.75rem;
+  }
+  .plan {
+    padding: 2.5rem 2.5rem 0;
+  }
+  .plan-paper {
+    padding: 2rem 2rem 4.5rem;
+  }
+  .hand {
+    padding-left: 2.5rem;
+  }
+  .hand-words {
+    padding-bottom: 2.25rem;
+    font-size: clamp(3rem, 5.4vw, 6rem);
+  }
+
+  .voice {
+    padding-block: 9rem 8rem;
+  }
+  .voice-line {
+    font-size: 7.9vw;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .voice-by {
+    justify-content: flex-start;
+    gap: 3rem;
+    font-size: 1.375rem;
+  }
+  .voice-label {
+    margin-left: auto;
+  }
+
+  /* The scene fills the stage; words keep to the left, the slider runs under the scene. */
+  .treat {
+    display: block;
+    height: 100svh;
+    min-height: 37.5rem;
+    padding: 0;
+    scroll-margin-top: 0;
+    background:
+      radial-gradient(50% 37% at 66% 48%, var(--wine-light), transparent 100%),
+      linear-gradient(to bottom, var(--wine) 50%, var(--wine-shade) 100%) var(--wine);
+  }
+  .treat-choices {
+    position: absolute;
+    top: calc(var(--bar) + 1.5svh);
+    left: var(--side);
+    padding: 0;
+  }
+  .treat-choices button {
+    display: block;
+    width: auto;
+    padding: 0.35rem 0 0;
+    font-size: min(6.1vw, 13svh);
+    line-height: 0.86;
+    letter-spacing: -0.055em;
+  }
+  .treat-choices button span {
+    display: none;
+    margin-left: 0.25rem;
+    font-size: 1.1875rem;
+    vertical-align: 0.1em;
+  }
+  .treat-place {
+    position: absolute;
+    inset: 0 0 5.5rem 32%;
+    min-height: 0;
+  }
+  .treat-words {
+    position: absolute;
+    bottom: 2.25rem;
+    left: var(--side);
+    z-index: 2;
+    width: 22rem;
+    margin: 0;
+    padding: 0;
+  }
+  .stage-name {
+    font-size: clamp(2.75rem, 4.4vw, 4.5rem);
+  }
+  .stage-text {
+    min-height: 4.2em;
+  }
+  .treat-slider {
+    position: absolute;
+    right: var(--side);
+    bottom: 2rem;
+    left: 38%;
+    z-index: 2;
+    padding: 0;
+    text-align: right;
+  }
+
+  .prices {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 25vw, 24rem);
+    column-gap: 5vw;
+    padding-block: 8rem 7rem;
+  }
+  .prices-top {
+    display: flex;
+    grid-column: 1 / 3;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .prices h2 {
+    font-size: min(11.4vw, 13rem);
+  }
+  .prices-top p {
+    max-width: 24ch;
+    padding-bottom: 0.5rem;
+  }
+  .price-row {
+    grid-template-columns: minmax(0, 1fr) 13rem 12.5rem;
+    min-height: 5.5rem;
+    padding: 1.25rem 0 1rem;
+    font-size: 1.125rem;
+  }
+  .price-name {
+    grid-column: 1;
+    font-size: clamp(2.5rem, 4.2vw, 4.5rem);
+  }
+  .price-range {
+    text-align: right;
+  }
+  .price-detail {
+    display: block;
+    max-width: 40rem;
+    padding-bottom: 2rem;
+  }
+  .price-words {
+    font-size: 1.3125rem;
+  }
+  .price-map-slot {
+    display: none;
+  }
+  .prices-side {
+    margin-top: 2.5rem;
+  }
+  .prices-side > .price-map {
+    display: block;
+    position: sticky;
+    top: calc(var(--bar) + 12svh);
+    width: 100%;
+    margin: 0;
+  }
+
+  .visit {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .room {
+    grid-column: 1 / 3;
+  }
+  .room img {
+    height: min(56.3vw, 92svh);
+    object-position: 50% 60%;
+  }
+  .visit-panel {
+    width: auto;
+    margin: -13rem 0 0 var(--side);
+    padding: 3rem;
+  }
+  .visit h2 {
+    font-size: clamp(3.25rem, 5.2vw, 5.5rem);
+  }
+  .visit-note {
+    align-self: end;
+    padding: 3rem var(--side) 0.5rem 5vw;
+    font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+  }
+
+  .shy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5vw;
+    padding-block: 6rem 3rem;
+  }
+  .shy-title {
+    position: sticky;
+    top: var(--bar);
+    align-self: start;
+    height: calc(100svh - var(--bar));
+    min-height: 30rem;
+  }
+  .shy-title svg {
+    top: 2svh;
+    right: 0;
+    height: 92%;
+  }
+  .shy h2 {
+    padding-top: 22svh;
+    font-size: min(7.4vw, 8.5rem);
+  }
+  .shy-list {
+    gap: 5.5rem;
+    margin-block: 6rem;
+  }
+  .shy article p {
+    font-size: 1.3125rem;
+  }
+
+  .closing {
+    display: grid;
+    justify-items: center;
+    min-height: 100svh;
+    padding-block: calc(var(--bar) + 1rem) 2.5rem;
+  }
+  .closing h2 {
+    font-size: min(12.4vw, 26svh);
+    white-space: nowrap;
+  }
+  .closing-place {
+    justify-self: stretch;
+    height: 68svh;
+    margin-top: -5.5svh;
+  }
+  .closing .button-main {
+    width: 24rem;
+    margin-top: -3rem;
+  }
+  .closing .side {
+    bottom: 4.5rem;
+  }
+  .closing .side-right {
+    left: 30%;
+  }
+  .closing .side-left {
+    right: 30%;
+  }
+
+  .foot {
+    padding: 5rem var(--side) 2rem;
+  }
+  .foot-parts {
+    grid-template-columns: 1.2fr 1.6fr 1.6fr;
+    gap: 4rem;
+    margin-top: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top,
+  .bar,
+  .past-first .bar,
+  .treat-choices button {
+    transition: none;
+  }
+}
+
+/* The mouth beside a booking that is about a treatment, not a tooth. */
+.is-resting {
+  pointer-events: none;
+}
+.is-resting :is(.tooth-name, .leader, .side) {
+  display: none;
+}
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
