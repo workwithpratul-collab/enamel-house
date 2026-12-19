@@ -3,7 +3,7 @@
 // visitor opens WhatsApp themselves.
 import { config } from './config.js';
 import { toothName, NOT_SURE } from './teeth.js';
-import { h, calm, lockPage, EASE } from './dom.js';
+import { copy, h, calm, lockPage, EASE } from './dom.js';
 import {
   FEELINGS,
   NO_PAIN,
@@ -29,18 +29,6 @@ const choice = (label, isChosen, onclick, extra) =>
     label,
     extra,
   );
-
-// navigator.clipboard is missing on plain http, which is how a phone opens the dev server.
-async function copy(text) {
-  try {
-    await navigator.clipboard.writeText(text.value);
-    return true;
-  } catch {
-    text.focus();
-    text.select();
-    return document.execCommand('copy');
-  }
-}
 
 // onOpen and onClose let the page move the mouth in and out of the booking.
 export function createBooking({ onOpen, onClose, onChangeTooth }) {

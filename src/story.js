@@ -2,9 +2,10 @@
 import gsap from 'gsap';
 import { createMouth2d, drawTooth, svg } from './mouth2d.js';
 import { createStory, keyStep, scenes } from './story-logic.js';
-import { rupees } from './booking-logic.js';
 import { setUpSite } from './site.js';
+import { setUpMorning, setUpAsk } from './owner-view.js';
 import { views, TOOTH } from './story-views.js';
+import { roll } from './roll.js';
 import { $, calm, h, laptop } from './dom.js';
 
 setUpSite();
@@ -174,18 +175,6 @@ function arrive(side) {
   if (sum) roll(sum, Number(sum.dataset.from), Number(sum.dataset.to));
 }
 
-function roll(el, from, to) {
-  const count = { n: from };
-  el.textContent = rupees(from);
-  gsap.to(count, {
-    n: to,
-    duration: 1.1,
-    ease: 'power2.out',
-    onUpdate: () => (el.textContent = rupees(Math.round(count.n / 100) * 100)),
-    onComplete: () => (el.textContent = rupees(to)),
-  });
-}
-
 function move(by) {
   flight?.progress(1);
   if (!(by > 0 ? story.next() : story.back())) return;
@@ -207,7 +196,8 @@ document.addEventListener('keydown', (e) => {
   const by = keyStep(e);
   const box = frame.getBoundingClientRect();
   const isInView = box.top < innerHeight / 2 && box.bottom > innerHeight / 2;
-  if (!by || !isInView || document.querySelector('dialog[open]')) return;
+  const isTyping = e.target.closest?.('input, textarea, select');
+  if (!by || !isInView || isTyping || document.querySelector('dialog[open]')) return;
   e.preventDefault();
   move(by);
 });
@@ -217,6 +207,9 @@ addEventListener('resize', () => flight?.progress(1));
 draw('phone');
 draw('clinic');
 tellScene();
+
+setUpMorning();
+setUpAsk();
 
 // ---- Book in the header still works here. Its code loads when it is first needed. ----
 let booking = null;

@@ -15,7 +15,7 @@
         <h1 id="intro-title"><span>Follow one tooth</span> <span>through your clinic.</span></h1>
         <div class="intro-tooth" id="intro-tooth"></div>
         <div class="intro-start">
-          <p>Riya books at night, says yes to a plan, then disappears halfway. See what your clinic does about it.</p>
+          <p>Riya books at night, accepts a plan, then goes quiet. See how your clinic gets her back.</p>
           <a class="button button-main button-ink" href="#story">Start with 10:40 pm</a>
         </div>
       </section>
@@ -46,6 +46,65 @@
           <div class="traveller" id="traveller" aria-hidden="true" hidden></div>
           <p class="sr-only" id="says" aria-live="polite"></p>
         </div>
+      </section>
+
+      <section class="morning" data-tone="steel" aria-labelledby="morning-title">
+        <div class="morning-top">
+          <h2 id="morning-title">Your morning, in one screen.</h2>
+          <p class="owed">
+            <span id="owed-total" class="owed-total"></span>
+            <span>in treatment six patients started and didn’t finish</span>
+          </p>
+        </div>
+
+        <div class="day">
+          <h3 id="day-title"></h3>
+          <p class="day-key"><span>Booked</span><span class="is-free">Free</span><span class="is-kept">Held for the patient you pick below</span></p>
+          <div class="day-hours" id="day-hours" aria-hidden="true"></div>
+          <ul id="day-chairs"></ul>
+        </div>
+
+        <div class="waiting">
+          <div>
+            <h3>Unfinished treatment</h3>
+            <ul id="waiting-list"></ul>
+          </div>
+          <div class="writer-place" id="writer-place">
+            <div class="writer" id="writer" role="group" aria-labelledby="writer-title">
+              <div class="writer-mouth" id="writer-mouth"></div>
+              <label class="writer-title" id="writer-title" for="writer-text"></label>
+              <textarea id="writer-text" name="message" rows="12" autocomplete="off"></textarea>
+              <button class="button button-ink" id="writer-copy" type="button">Copy message</button>
+              <p id="writer-status" role="status"></p>
+              <p class="writer-note">Change any word you like. Nothing is sent from this demo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="real" data-tone="ink" aria-labelledby="real-title">
+        <h2 id="real-title">What is real today</h2>
+        <p class="real-now">
+          This is a concept. The clinic, patients, dentists and amounts are made up. Nothing you tap here is saved or sent.
+        </p>
+        <svg class="real-tooth" id="real-tooth" viewBox="-25 -25 50 50" aria-hidden="true"></svg>
+        <div class="real-live">
+          <h3>A live version adds</h3>
+          <ul>
+            <li>A secure database</li>
+            <li>A login for each staff member</li>
+            <li>A private link for each patient</li>
+            <li>Each patient’s consent</li>
+            <li>WhatsApp sending through an approved provider <span>(WhatsApp Business Platform)</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ask" data-tone="steel" aria-labelledby="ask-title">
+        <div class="ask-tooth" id="ask-tooth"></div>
+        <h2 id="ask-title">Want this for your clinic?</h2>
+        <p>We start with how your front desk handles a missed sitting today.</p>
+        <a class="button button-main button-ink" id="ask-whatsapp" target="_blank" rel="noopener" hidden>Message on WhatsApp</a>
       </section>
     </main>
 

@@ -30,3 +30,16 @@ export function lockPage() {
     dispatchEvent(new Event('page-unlocked'));
   };
 }
+
+// Copies a text field. navigator.clipboard is missing on plain http, which is how a phone
+// opens the dev server.
+export async function copy(field) {
+  try {
+    await navigator.clipboard.writeText(field.value);
+    return true;
+  } catch {
+    field.focus();
+    field.select();
+    return document.execCommand('copy');
+  }
+}

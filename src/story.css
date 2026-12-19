@@ -10,7 +10,7 @@
 /* Riya's side and the clinic's side meet in one hard line. */
 .intro,
 .story {
-  --split: 38%;
+  --split: calc(var(--bar) + 0.36 * (max(100svh, 38rem) - var(--bar)));
   color: var(--wine);
 }
 .top[data-tone='split'] {
@@ -28,7 +28,8 @@
   border-color: var(--ink);
   background: var(--ink);
 }
-.button-ink:hover {
+.owner .button-ink:hover,
+.desk .scr .hot:hover {
   background: color-mix(in srgb, var(--ink) 86%, var(--enamel));
 }
 .button[aria-disabled='true'] {
@@ -74,8 +75,10 @@
 .intro {
   position: relative;
   display: grid;
-  grid-template: 38fr 62fr / minmax(0, 1fr);
-  height: max(calc(100svh - var(--bar)), 36rem);
+  grid-template: 36fr 64fr / minmax(0, 1fr);
+  height: max(100svh, 38rem);
+  margin-top: calc(-1 * var(--bar)); /* the two colours start behind the header */
+  padding-top: var(--bar);
   background: linear-gradient(var(--gum) var(--split), var(--steel) 0);
   overflow: clip;
 }
@@ -95,7 +98,7 @@
 .intro h1 span + span {
   grid-area: 2 / 1;
   align-self: start;
-  padding-top: calc(min(26vw, 15svh) + 0.1em);
+  padding-top: min(25vw, 15svh);
   color: var(--ink);
 }
 .intro-tooth {
@@ -131,6 +134,7 @@
 .intro-start p {
   max-width: 34ch;
   margin-bottom: 0.75rem;
+  text-wrap: pretty;
   font-size: clamp(1.0625rem, 2.4vw, 1.5rem);
   line-height: 1.3;
 }
@@ -187,7 +191,7 @@
   grid-template-columns: auto 1fr;
   gap: 1rem;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: 3.4rem; /* three lines, so the screens below never shift */
   line-height: 1.2;
 }
 .when {
@@ -556,7 +560,7 @@ div.bubble {
     background: linear-gradient(90deg, var(--gum) var(--split), var(--steel) 0);
   }
   .intro h1 {
-    font-size: min(8vw, 17svh);
+    font-size: min(7.6vw, 16svh);
   }
   .intro h1 span {
     grid-area: 1 / 1;
@@ -568,11 +572,11 @@ div.bubble {
     align-self: end;
     justify-self: end;
     max-width: none;
-    width: 5.1em;
-    padding: 0 0 clamp(1.5rem, 4svh, 3rem);
+    width: calc(5.1em + 2 * var(--side));
+    padding: 0 var(--side) clamp(1.5rem, 4svh, 3rem);
   }
   .intro-tooth {
-    top: 47%;
+    top: 46%;
     left: var(--split);
     width: min(27vw, 50svh);
   }
@@ -586,6 +590,7 @@ div.bubble {
     font-size: 1.5rem;
   }
   .intro-start .button {
+    width: auto;
     border-color: var(--wine);
     background: var(--wine);
   }
@@ -752,5 +757,424 @@ div.bubble {
   .board-hours,
   .board-chair {
     grid-template-columns: 3.4em repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- Your morning: the whole section is the screen ---- */
+.morning {
+  padding: 4.5rem var(--side) 5rem;
+  background: var(--steel);
+  color: var(--ink);
+}
+.morning h2 {
+  max-width: 8em;
+  font-size: clamp(2.5rem, 11.5vw, 5rem);
+}
+.morning h3 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.owed {
+  display: grid;
+  margin-top: 2rem;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+.owed-total {
+  font-size: clamp(5rem, 25.5vw, 15rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Ten hours from left to right, a chair on each line */
+.day {
+  margin-top: 3rem;
+}
+.day-hours,
+.lane {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.day-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+.day-key span::before {
+  content: '';
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.4rem;
+  background: var(--steel-mid);
+  vertical-align: -0.15em;
+}
+.day-key .is-free::before {
+  background: var(--steel-light);
+}
+.day-key .is-kept::before {
+  border: 2px solid var(--ink);
+  background: var(--enamel);
+}
+.day-hours {
+  margin: 1rem 0 0 4rem;
+  font-size: 0.9375rem;
+}
+.day li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  margin-top: 4px;
+}
+.lane {
+  position: relative;
+  display: block;
+  height: 2.75rem;
+  background: var(--steel-light);
+}
+.lane-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.block {
+  position: absolute;
+  left: calc(var(--from) * 10%);
+  width: calc(var(--long) * 10% - 2px);
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--steel-mid);
+  font-size: 0.9375rem;
+  line-height: 1.15;
+}
+.block > :is(b, span) {
+  display: none;
+}
+.block b {
+  font-weight: 600;
+}
+.block.is-held {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  background: var(--enamel);
+}
+.is-held .one-tooth {
+  width: min(1.75rem, 90%);
+}
+
+/* Six patients */
+.waiting {
+  margin-top: 3.5rem;
+}
+.waiting li {
+  border-top: 1px solid var(--line);
+}
+.waiting ul {
+  margin-top: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+.waiting-row {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  gap: 0.25rem 0.875rem;
+  align-items: center;
+  padding-block: 1rem;
+}
+.waiting-tooth {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.waiting-tooth > * {
+  grid-area: 1 / 1;
+}
+.waiting-tooth .one-tooth {
+  width: 3.75rem;
+}
+.waiting-tooth :is(.cusp, .groove) {
+  display: none; /* the number sits here */
+}
+.waiting-tooth b {
+  z-index: 1;
+  padding-top: 0.15em;
+  color: var(--enamel);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.waiting h4 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.waiting-who p,
+.waiting-owed span {
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+.waiting-owed {
+  display: grid;
+  text-align: right;
+}
+.waiting-owed b {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.waiting .button-line {
+  grid-column: 2 / -1;
+  justify-self: start;
+  margin-top: 0.25rem;
+  border-color: var(--ink);
+}
+.waiting .is-open .button-line,
+.waiting .is-open .button-line:hover {
+  background: var(--ink);
+  color: var(--enamel);
+}
+.writer-place {
+  display: none;
+}
+.writer {
+  display: grid;
+  gap: 0.75rem;
+  padding-bottom: 1.5rem;
+}
+.writer-mouth {
+  display: none;
+}
+.writer-title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.writer textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--enamel);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+.writer-note {
+  font-size: 0.9375rem;
+}
+
+/* ---- What is real: a tooth that is only an outline so far ---- */
+.real {
+  padding: 5rem var(--side);
+  overflow: clip;
+  background: var(--ink);
+  color: var(--enamel);
+}
+.real-tooth {
+  display: block;
+  width: 82vw;
+  margin: 1rem -14vw -1rem auto;
+  overflow: visible;
+}
+.real-tooth path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--steel) 34%, var(--ink));
+  stroke-width: 0.35;
+  stroke-dasharray: 1.2 0.9;
+}
+.real h2 {
+  max-width: 5em;
+  font-size: clamp(3.25rem, 16vw, 8.5rem);
+}
+.real-now {
+  max-width: 30ch;
+  margin-top: 1.75rem;
+  font-size: 1.375rem;
+  line-height: 1.35;
+}
+.real h3 {
+  margin-top: 3.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.real li {
+  padding-block: 0.6em 0.4em;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.5rem, 6.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.real li span {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ---- Closing: the same tooth, now on the clinic's side ---- */
+.ask {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0 var(--side) 4rem;
+  background: linear-gradient(var(--gum) 4.5rem, var(--steel) 0);
+  color: var(--ink);
+  overflow: clip;
+}
+.ask-tooth {
+  width: min(62vw, 20rem);
+  margin: 6.5rem 0 0 auto;
+}
+.ask-tooth .one-tooth {
+  transform: rotate(24deg);
+}
+.ask h2 {
+  font-size: clamp(3.5rem, 17vw, 10rem);
+}
+.ask p {
+  max-width: 26ch;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+.ask .button {
+  justify-self: start;
+}
+
+@media (min-width: 900px) {
+  .morning {
+    padding-block: 6rem;
+  }
+  .morning-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
+    align-items: end;
+  }
+  .morning h2 {
+    max-width: 5.5em;
+    font-size: clamp(3rem, 5.4vw, 6.5rem);
+  }
+  .owed {
+    margin: 0;
+  }
+  .owed-total {
+    font-size: clamp(8rem, 15.5vw, 19rem);
+    line-height: 0.82;
+    margin-bottom: 1rem;
+  }
+  .day li {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+  .day-hours {
+    margin-left: 5rem;
+  }
+  .lane-name {
+    font-size: 1.0625rem;
+  }
+  .lane {
+    height: 4rem;
+  }
+  .block {
+    padding: 0.6rem 0.75rem;
+  }
+  .block > :is(b, span) {
+    display: block;
+    white-space: nowrap;
+  }
+  .block.is-held {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding-block: 0;
+  }
+  .waiting {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .waiting-row {
+    grid-template-columns: 3.75rem minmax(0, 1fr) auto auto;
+    column-gap: 1.25rem;
+  }
+  .waiting .button-line {
+    grid-column: auto;
+    margin: 0;
+  }
+  .writer-place {
+    position: sticky;
+    top: calc(var(--bar) + 1rem);
+    display: block;
+  }
+  .writer {
+    padding: 0;
+  }
+  .writer-mouth {
+    display: block;
+    width: min(100%, 30svh);
+    margin-inline: auto;
+  }
+  .writer .button {
+    justify-self: start;
+  }
+  .real {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+    padding-block: 7rem;
+  }
+  .real-tooth {
+    width: min(100%, 30vw);
+    margin: 0;
+  }
+  .real-live {
+    grid-area: 2 / 2 / span 2;
+  }
+  .real h2 {
+    max-width: none;
+    font-size: clamp(4rem, 8.6vw, 11rem);
+    grid-column: 1 / -1;
+  }
+  .real h3 {
+    margin-top: 0;
+  }
+  .real-now {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .ask {
+    grid-template-columns: 1fr auto;
+    gap: 2rem 4rem;
+    min-height: calc(100svh - var(--bar));
+    align-content: center;
+    padding: 5rem var(--side) 5rem calc(14vw + var(--side));
+    background: linear-gradient(90deg, var(--gum) 14vw, var(--steel) 0);
+  }
+  .ask > :not(.ask-tooth) {
+    grid-column: 1;
+  }
+  .ask h2 {
+    font-size: clamp(5rem, 9.4vw, 12rem);
+  }
+  .ask-tooth {
+    grid-area: 1 / 2 / span 3;
+    align-self: center;
+    width: 25vw;
+    margin: 0;
+  }
+}
+@media (max-width: 899px) {
+  .real h3 {
+    margin-top: 0;
   }
 }
