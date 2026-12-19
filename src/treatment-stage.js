@@ -1,7 +1,7 @@
 // The words, buttons and slider around a treatment scene. It works the same with
 // the 3D view, the 2D view, or no view at all yet.
 import { scenes, stageAt } from './treatments.js';
-import { calm } from './dom.js';
+import { calm, h } from './dom.js';
 
 const PLAY_MS = 1400;
 
@@ -10,6 +10,9 @@ export function createTreatmentStage(section) {
   const slider = find('slider');
   const buttons = [...section.querySelectorAll('[data-mode]')];
   const link = find('treatment-link');
+  // Says the new treatment aloud. The slider says its own stages as it moves.
+  const says = h('p', { class: 'sr-only', 'aria-live': 'polite' });
+  section.append(says);
   const position = { align: 0, implant: 0, root: 0 }; // each treatment remembers where it was
   let mode = section.dataset.scene;
   let view = null;
@@ -54,6 +57,8 @@ export function createTreatmentStage(section) {
     }
     marks();
     words();
+    const stage = stageAt(mode, position[mode]);
+    says.textContent = `${scenes[mode].name}. ${stage.name}. ${stage.text}`;
     loading = view?.show(mode, position[mode]);
     if (drive) drive(position[mode]);
     else play();

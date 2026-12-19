@@ -1,7 +1,8 @@
 // What every page has around its content: header colour, contact buttons, phone bar and menu.
 import { config } from './config.js';
-import { dialable, priceRange, whatsappLink } from './booking-logic.js';
+import { contactLinks, priceRange } from './booking-logic.js';
 import { $, calm, h, lockPage, EASE } from './dom.js';
+import { trapFocus } from './focus.js';
 
 export function setUpSite() {
   for (const el of document.querySelectorAll('[data-clinic-name]')) el.textContent = config.clinicName;
@@ -23,22 +24,26 @@ export function setUpSite() {
     el.nextElementSibling.textContent = `Sample price. ${price.visits}.`;
   }
 
-  // ---- Contact buttons. Without a number they explain what is missing instead of breaking. ----
-  const phone = dialable(config.phoneNumber);
-  const whatsapp = whatsappLink(config.whatsappNumber, `Hello ${config.clinicName}, I have a question.`);
+  // ---- Contact buttons. One without a number is left out, with no gap and no broken link. ----
+  const links = contactLinks(config);
+  const outside = { target: '_blank', rel: 'noopener' };
   for (const el of document.querySelectorAll('[data-contact]')) {
+    el.hidden = !links.length;
     el.append(
-      phone
-        ? h('a', { class: 'button', href: `tel:+${phone}` }, `Call +${phone}`)
-        : h('p', { class: 'missing' }, 'Add the clinic phone number in config.js'),
-      whatsapp
-        ? h('a', { class: 'button button-line', href: whatsapp, target: '_blank', rel: 'noopener' }, 'Message on WhatsApp')
-        : h('p', { class: 'missing' }, 'Add the clinic WhatsApp number in config.js'),
+      ...links.map(({ kind, label, href }) =>
+        kind === 'phone'
+          ? h('a', { class: 'button', href }, label)
+          : h('a', { class: 'button button-line', href, ...outside }, label),
+      ),
     );
   }
-  if (whatsapp && $('bar-whatsapp')) {
-    Object.assign($('bar-whatsapp'), { href: whatsapp, target: '_blank', rel: 'noopener' });
+  const whatsapp = links.find(({ kind }) => kind === 'whatsapp');
+  if (whatsapp) {
+    Object.assign($('bar-whatsapp'), { href: whatsapp.href, ...outside });
+    document.querySelector('.bar').hidden = false;
+    document.body.classList.add('has-bar');
   }
+  if (links.length < 2) console.info('Contact buttons without a number are hidden. Add them in src/config.js.');
 
   // ---- The header takes the colour of the section behind it ----
   const line = new IntersectionObserver(
@@ -60,6 +65,7 @@ export function setUpSite() {
 
 function setUpMenu() {
   const menu = $('menu');
+  trapFocus(menu);
   let unlock = null;
   let closing = null;
   // It grows out of the menu button's corner and goes back into it.

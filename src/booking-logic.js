@@ -151,6 +151,16 @@ export function dialable(number) {
   return digits.length > 10 && digits.length <= 15 ? digits : '';
 }
 
+// The clinic's contact buttons. A number that is missing leaves its button out.
+export function contactLinks({ clinicName, phoneNumber, whatsappNumber }) {
+  const phone = dialable(phoneNumber);
+  const whatsapp = whatsappLink(whatsappNumber, `Hello ${clinicName}, I have a question.`);
+  return [
+    phone && { kind: 'phone', label: `Call +${phone}`, href: `tel:+${phone}` },
+    whatsapp && { kind: 'whatsapp', label: 'Message on WhatsApp', href: whatsapp },
+  ].filter(Boolean);
+}
+
 export const whatsappLink = (number, message) => {
   const digits = dialable(number);
   return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : '';

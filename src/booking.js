@@ -3,6 +3,8 @@
 // visitor opens WhatsApp themselves.
 import { config } from './config.js';
 import { toothName, NOT_SURE } from './teeth.js';
+import { trapFocus } from './focus.js';
+import { drawTooth } from './mouth2d.js';
 import { copy, h, calm, lockPage, EASE } from './dom.js';
 import {
   FEELINGS,
@@ -34,6 +36,7 @@ const choice = (label, isChosen, onclick, extra) =>
 export function createBooking({ onOpen, onClose, onChangeTooth }) {
   const dialog = document.getElementById('booking');
   const panel = document.getElementById('booking-panel');
+  trapFocus(dialog);
   const answers = {
     tooth: null, treatment: '', feel: '', since: '', flags: '', slot: 0, name: '', phone: '',
   };
@@ -69,10 +72,10 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
   function urgent() {
     const number = dialable(config.phoneNumber);
     return [
-      heading('Please call us now.'),
+      heading(number ? 'Please call us now.' : 'Please see a dentist today.'),
       number
         ? h('a', { class: 'button button-main', href: `tel:+${number}` }, `Call +${number}`)
-        : h('p', { class: 'note' }, 'Add the clinic phone number in config.js'),
+        : null,
       h(
         'p',
         { class: 'lead' },
@@ -118,7 +121,7 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
       list,
       days.length
         ? null
-        : h('p', { class: 'note' }, 'Add opening times and sample slots in config.js'),
+        : h('p', { class: 'note' }, 'There are no free times to show right now.'),
       onward(step),
     ];
   }
@@ -232,11 +235,6 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
       h('div', {}, h('label', { class: 'label', for: 'message' }, 'Your WhatsApp message'), text),
       h('button', { class: 'button button-main', type: 'button', onclick }, 'Copy message'),
       status,
-      h(
-        'p',
-        { class: 'note' },
-        'Add the clinic WhatsApp number in config.js to show “Send on WhatsApp” here.',
-      ),
     ];
   }
 
@@ -270,7 +268,7 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
     return h(
       'div',
       { class: 'booking-subject' },
-      h('p', { class: known ? 'booking-name is-chosen' : 'booking-name' }, name),
+      h('p', { class: known ? 'booking-name is-chosen' : 'booking-name' }, known && !answers.treatment ? drawTooth(answers.tooth) : null, name),
       answers.treatment
         ? null
         : h('p', { class: 'booking-hint' }, 'Tap another tooth to change it.'),

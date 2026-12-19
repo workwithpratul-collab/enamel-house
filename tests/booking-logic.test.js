@@ -4,7 +4,7 @@ import { config } from '../src/config.js';
 import { scenes, stageAt, treatments } from '../src/treatments.js';
 import { groups, upperRow, lowerRow, toothName, NOT_SURE } from '../src/teeth.js';
 import {
-  openingRows, priceRange, freeDays, readIndianMobile, readName, furthestStep, stepsFor, answerRows, NO_PAIN, buildMessage, whatsappLink, slotLabel,
+  openingRows, priceRange, freeDays, readIndianMobile, readName, furthestStep, stepsFor, answerRows, NO_PAIN, buildMessage, whatsappLink, contactLinks, slotLabel,
 } from '../src/booking-logic.js';
 
 const HOUR = 3600000;
@@ -115,4 +115,16 @@ test('message and link', () => {
   const url = new URL(whatsappLink('+91 98765 43210', message));
   assert.equal(url.origin + url.pathname, 'https://wa.me/919876543210');
   assert.equal(url.searchParams.get('text'), message);
+});
+
+test('contact buttons without a number are left out', () => {
+  const clinicName = 'Enamel House';
+  const kinds = (c) => contactLinks({ clinicName, ...c }).map((l) => l.kind);
+  assert.deepEqual(kinds({ phoneNumber: '', whatsappNumber: '' }), []);
+  assert.deepEqual(kinds({}), []);
+  assert.deepEqual(kinds({ phoneNumber: '12', whatsappNumber: '98765 43210' }), ['whatsapp']);
+  assert.deepEqual(kinds({ phoneNumber: '9876543210', whatsappNumber: '9876543210' }), ['phone', 'whatsapp']);
+  for (const { href } of contactLinks({ clinicName, phoneNumber: '9876543210', whatsappNumber: '9876543210' })) {
+    assert.match(href, /^(tel:\+919876543210$|https:\/\/wa\.me\/919876543210\?text=)/);
+  }
 });
