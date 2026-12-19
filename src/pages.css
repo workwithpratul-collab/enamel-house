@@ -640,3 +640,7 @@
   flex: none;
   margin-bottom: 0.5rem;
 }
+.top-links a {
+  justify-content: center;
+  min-width: 2.75rem;
+}
