@@ -627,3 +627,16 @@
     width: 24rem;
   }
 }
+
+/* ---- The one quiet link for clinic owners ---- */
+.foot-owners,
+.menu-owners {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1rem;
+}
+.menu-owners {
+  flex: none;
+  margin-bottom: 0.5rem;
+}

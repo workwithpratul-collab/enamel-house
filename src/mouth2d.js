@@ -29,8 +29,21 @@ const VALLEY = [[[-0.5, 0], [0, 0.16], [0.5, 0]]];
 const CROSS = [[[-0.6, -0.04], [0, 0.12], [0.6, -0.04]], [[0.04, -0.56], [-0.04, 0], [0.04, 0.56]]];
 const GROOVES = [EDGE, EDGE, TIP, VALLEY, VALLEY, CROSS, CROSS];
 
+// A molar seen close up, when it stands alone: its raised corners and the valleys between.
+const ROUND = [[-1, 0], [-0.7, -0.75], [0, -1], [0.75, -0.7], [1, 0], [0.7, 0.75], [0, 1], [-0.75, 0.7]];
+const CUSPS = [[-0.47, -0.5, 0.4, 0.37], [0.46, -0.52, 0.36, 0.33], [-0.49, 0.47, 0.36, 0.36], [0.5, 0.36, 0.3, 0.29], [0.2, 0.68, 0.23, 0.19]];
+const FISSURES = [
+  [[-0.74, -0.06], [-0.4, 0.06], [-0.04, -0.05]],
+  [[-0.04, -0.05], [0.14, 0.12], [0.24, 0.3]],
+  [[0.24, 0.3], [0.5, 0.02], [0.78, -0.06]],
+  [[0, -0.74], [0.1, -0.36], [-0.04, -0.05]],
+  [[0.24, 0.3], [0, 0.42], [-0.06, 0.74]],
+  [[0.24, 0.3], [0.48, 0.52], [0.52, 0.7]],
+  [[-0.74, -0.06], [-0.84, -0.12], [-0.86, -0.2]],
+];
+
 const n = (v) => Math.round(v * 10) / 10;
-const svg = (tag, attributes, ...children) => {
+export const svg = (tag, attributes, ...children) => {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [k, v] of Object.entries(attributes)) el.setAttribute(k, v);
   el.append(...children);
@@ -141,6 +154,37 @@ export function createMap(host) {
   return (ids) => {
     for (const el of teeth) el.classList.toggle('is-lit', ids.includes(el.dataset.tooth));
   };
+}
+
+// One tooth on its own, in the same units and outline as in the mouth, so a tooth can
+// leave a jaw and land on another drawing without changing shape.
+export function drawTooth(id) {
+  const sizes = SIZES['12'.includes(id[1]) ? 'upper' : 'lower'];
+  const kind = Number(id[2]) - 1;
+  const { scale } = placeTeeth(sizes);
+  const w = (sizes[kind][0] * scale * 0.95) / 2;
+  const d = (sizes[kind][1] * scale) / 2;
+  const isMolar = SHAPES[kind] === MOLAR;
+  const cusps = isMolar
+    ? CUSPS.map(([x, y, cw, cd]) =>
+        svg('path', {
+          class: 'cusp',
+          d: blob(ROUND, cw * w, cd * d),
+          transform: `translate(${n(x * w)} ${n(y * d)})`,
+        }),
+      )
+    : [];
+  return svg(
+    'svg',
+    { class: 'one-tooth', viewBox: '-25 -25 50 50', 'aria-hidden': true },
+    svg(
+      'g',
+      { class: 'tooth is-lit', 'data-tooth': id },
+      svg('path', { class: 'enamel', d: blob(SHAPES[kind], w, d) }),
+      ...cusps,
+      svg('path', { class: 'groove', d: groove(isMolar ? FISSURES : GROOVES[kind], w, d) }),
+    ),
+  );
 }
 
 // `opening` plays the mouth opening and calls onOpen once it is open.

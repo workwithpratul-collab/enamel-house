@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <title>For clinic owners: follow one tooth through your clinic | Enamel House</title>
+    <meta name="description" content="Six short scenes show a booking at night, a plan the patient understands, and an unfinished treatment that gets finished. A concept demo for clinic owners." />
+    <!-- include head -->
+    <link rel="stylesheet" href="./src/story.css" />
+    <script type="module" src="./src/story.js"></script>
+  </head>
+  <body class="owner">
+    <!-- include header -->
+
+    <main id="main">
+      <section class="intro" data-tone="split" aria-labelledby="intro-title">
+        <h1 id="intro-title"><span>Follow one tooth</span> <span>through your clinic.</span></h1>
+        <div class="intro-tooth" id="intro-tooth"></div>
+        <div class="intro-start">
+          <p>Riya books at night, says yes to a plan, then disappears halfway. See what your clinic does about it.</p>
+          <a class="button button-main button-ink" href="#story">Start with 10:40 pm</a>
+        </div>
+      </section>
+
+      <section class="story" id="story" data-tone="split" aria-label="The story in six scenes">
+        <div class="story-hold" id="story-hold">
+          <svg class="edge" aria-hidden="true"><path id="edge" /></svg>
+
+          <div class="riya">
+            <div class="tell">
+              <p class="when" id="when"></p>
+              <p id="tell"></p>
+            </div>
+            <div class="phone" id="phone" role="group" aria-label="Riya’s phone"></div>
+          </div>
+
+          <div class="clinic">
+            <h2 class="line" id="line"></h2>
+            <div class="desk" id="desk" role="group" aria-label="The clinic’s screen"></div>
+          </div>
+
+          <div class="steps" role="group" aria-label="Scenes">
+            <button class="button button-line" id="back" type="button">Back</button>
+            <ol id="progress"></ol>
+            <button class="button button-ink" id="next" type="button">Next</button>
+          </div>
+
+          <div class="traveller" id="traveller" aria-hidden="true" hidden></div>
+          <p class="sr-only" id="says" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- include footer -->
+    <!-- include booking -->
+  </body>
+</html>
