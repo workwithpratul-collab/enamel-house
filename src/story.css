@@ -369,6 +369,12 @@ div.bubble {
   background: var(--ink);
   color: var(--enamel);
   font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+.desk-title span {
+  font-weight: 400;
 }
 .desk-body {
   display: grid;
@@ -554,9 +560,9 @@ div.bubble {
     padding: 0 var(--side) clamp(1.5rem, 4svh, 3rem);
   }
   .intro-tooth {
-    top: 46%;
+    top: 51%; /* the whole curve stays clear of the header */
     left: var(--split);
-    width: min(27vw, 50svh);
+    width: min(27vw, 41svh);
   }
   .intro-start {
     grid-area: 2 / 1;

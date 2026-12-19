@@ -1,6 +1,7 @@
 // Booking rules with no page code in them, so they can be tested on their own.
 import { toothName, NOT_SURE } from './teeth.js';
 
+// The answers a patient can give: to be checked by the clinic's dentist.
 export const FEELINGS = [
   'Sharp',
   'Dull',

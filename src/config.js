@@ -2,11 +2,11 @@
 export const config = {
   clinicName: 'Enamel House',
 
-  // Digits with country code, e.g. '919876543210'. Empty shows a setup note instead of a link.
+  // Digits with country code, e.g. '919876543210'. Empty hides every button that needs it.
   whatsappNumber: '',
   phoneNumber: '',
 
-  // Indian time, 24-hour clock. One entry per weekday, Sunday first. null means closed.
+  // Sample opening times. Indian time, 24-hour clock. One entry per weekday, Sunday first. null means closed.
   openingTimes: [
     null,
     { open: '10:00', close: '20:00' },

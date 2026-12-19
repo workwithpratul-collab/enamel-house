@@ -1,4 +1,5 @@
 // What each screen shows at every point of the story. Both are drawn from the scene and step alone.
+// Medical text here: to be checked by the clinic's dentist.
 import { h } from './dom.js';
 import { rupees } from './booking-logic.js';
 import { createMap, drawTooth } from './mouth2d.js';
@@ -79,7 +80,7 @@ const phone = [
 ];
 
 // ---- The clinic's screen ----
-const desk = (title, ...body) => [p(title, 'desk-title'), h('div', { class: 'desk-body' }, ...body)];
+const desk = (title, ...body) => [h('p', { class: 'desk-title' }, title, h('span', {}, 'Sample')), h('div', { class: 'desk-body' }, ...body)];
 const words = (...parts) => h('div', { class: 'scr-words' }, ...parts);
 const row = (cls, ...parts) => h('div', { class: `desk-row ${cls}` }, ...parts);
 

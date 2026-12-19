@@ -561,6 +561,10 @@ section h2 {
   gap: 0.625rem;
   margin-top: 1.25rem;
 }
+.times-sample {
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
 .visit-note {
   max-width: 24ch;
   padding: 2rem var(--side) 4rem;

@@ -2,6 +2,8 @@
 import { config } from './config.js';
 import { toothName } from './teeth.js';
 
+// Medical text here and in story-views.js: to be checked by the clinic's dentist.
+
 // ---- The six scenes ----
 // `line` is the message for the owner. Each tap has the side it starts on and what it changes.
 export const scenes = [

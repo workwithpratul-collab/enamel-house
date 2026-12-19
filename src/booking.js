@@ -56,6 +56,7 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
   }
 
   // ---- The screens ----
+  // Every question and the emergency advice: to be checked by the clinic's dentist.
 
   // Shown when the visitor comes back to a question they have already answered.
   const onward = (step) =>
@@ -133,7 +134,7 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
       h('div', { class: 'days', role: 'group', 'aria-label': 'Day' }, ...dayButtons),
       list,
       days.length
-        ? null
+        ? h('p', {}, 'These are sample times. The clinic adds its real ones.')
         : h('p', { class: 'note' }, 'There are no free times to show right now.'),
       onward(step),
     ];

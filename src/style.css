@@ -12,6 +12,7 @@
   --wine-shade: #310c19;
 
   --line: color-mix(in srgb, currentColor 35%, transparent);
+  --ring: var(--wine);
   --side: clamp(1rem, 4.5vw, 4rem);
   --bar: 4.25rem;
 
@@ -78,8 +79,13 @@ time,
   background: var(--wine);
   color: var(--enamel);
 }
+/* The ring takes its colour from the surface around a control, not from the control's own
+   text: a light word on a dark button would otherwise draw a light ring on a light page. */
+:is(.treat, .versus .retainer, .cost, .foot, .menu, .real, .top[data-tone='wine'], .top[data-tone='ink']) {
+  --ring: var(--enamel);
+}
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--ring);
   outline-offset: 3px;
 }
 h2:focus {
@@ -177,6 +183,9 @@ summary {
   opacity: 0.45;
   cursor: default;
   translate: none;
+}
+.button[aria-disabled='true']:focus-visible {
+  opacity: 0.75; /* its ring must still be seen */
 }
 .button,
 .choice,
