@@ -3,6 +3,7 @@ import { config } from './config.js';
 import { openingRows, priceRange, rupees } from './booking-logic.js';
 import { treatments } from './treatments.js';
 import { createMap } from './mouth2d.js';
+import { roll } from './roll.js';
 import { $, h, laptop } from './dom.js';
 
 // ---- Four worries. One answer is always open on a laptop; on a phone they open and close. ----
@@ -67,15 +68,25 @@ export function setUpPrices({ onBook }) {
       ),
       place,
     );
+    const range = h('span', { class: 'price-range' }, priceRange(price));
     const button = h(
       'button',
       { class: 'price-row', type: 'button', 'aria-expanded': 'false', 'aria-controls': detail.id },
       h('span', { class: 'price-name' }, t.name),
       h('span', { class: 'price-visits' }, price.visits),
-      h('span', { class: 'price-range' }, priceRange(price)),
+      range,
     );
     const row = { t, button, detail, place };
-    button.addEventListener('click', () => open(detail.hidden ? row : null));
+    let isRolled = false;
+    button.addEventListener('click', () => {
+      open(detail.hidden ? row : null);
+      if (detail.hidden || isRolled) return;
+      isRolled = true; // once, the first time its details open
+      const share = price.from / price.to;
+      const write = (n) =>
+        priceRange(n === price.to ? price : { from: Math.round((n * share) / 100) * 100, to: n });
+      roll(range, 0, price.to, { write, duration: 700 });
+    });
     list.append(h('li', {}, h('h3', {}, button), detail));
     return row;
   });

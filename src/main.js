@@ -29,6 +29,7 @@ let mouth = null;
 
 function choose(id, { announce = true, face = false } = {}) {
   chosen = id;
+  hovered = null;
   mouth?.select(id, { face });
   $('tooth-list').value = id === NOT_SURE ? '' : id;
   $('tooth-name').textContent = toothName(id);
@@ -38,11 +39,20 @@ function choose(id, { announce = true, face = false } = {}) {
   if (announce) picked = id === NOT_SURE ? null : id;
 }
 
+// A mouse over another tooth borrows the name tag for as long as it is there.
+let hovered = null;
+function hoverName(id) {
+  hovered = id;
+  $('tooth-name').textContent = toothName(id ?? chosen) || 'Choose a tooth';
+  placeName();
+}
+
 // ---- The name sits beside its tooth, joined by a line. Without a 3D tooth it rests below. ----
 function placeName() {
+  const shown = hovered ?? chosen;
   const name = $('tooth-name');
   const line = $('leader');
-  const tooth = chosen !== NOT_SURE && mouth?.point();
+  const tooth = shown !== NOT_SURE && mouth?.point(shown);
   if (!tooth) {
     name.style.cssText = '';
     line.removeAttribute('d');
@@ -59,7 +69,7 @@ function placeName() {
   const tall = name.offsetHeight;
   const clear = stage.offsetHeight * 0.05 + 16;
   const between = (mouth.gap() - area.top) / size - tall / 2;
-  const isLower = '34'.includes(chosen[1]);
+  const isLower = '34'.includes(shown[1]);
   const ny = isLower ? Math.min(between, y - clear - tall) : Math.max(between, y + clear);
   name.style.cssText = `left:${nx}px;top:${ny}px;bottom:auto`;
   line.setAttribute('d', `M${x} ${y}L${nx} ${isLower ? ny + tall : ny}`);
@@ -124,7 +134,7 @@ function openBooking(e) {
   const button = middleOf(e.currentTarget);
   if (pageTreatment) return booking.open({ treatment: pageTreatment }, button);
   if (!chosen) choose(FIRST_TOOTH);
-  const tooth = mouth?.point();
+  const tooth = mouth?.point(chosen);
   const onScreen = tooth && tooth.y > 0 && tooth.y < innerHeight;
   return booking.open({ tooth: chosen }, onScreen ? tooth : button);
 }
@@ -176,7 +186,7 @@ addEventListener('pageshow', () => document.documentElement.classList.remove('ca
 
 // ---- 3D or 2D ----
 const pointOutFirstTooth = () => chosen ?? choose(FIRST_TOOTH, { announce: false });
-const view = { onChoose: choose, onOpen: pointOutFirstTooth };
+const view = { onChoose: choose, onOpen: pointOutFirstTooth, onHover: hoverName };
 
 function use2d({ opening = false } = {}) {
   studio?.destroy();

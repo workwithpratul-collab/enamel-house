@@ -32,9 +32,9 @@
 .desk .scr .hot:hover {
   background: color-mix(in srgb, var(--ink) 86%, var(--enamel));
 }
-.button[aria-disabled='true'] {
-  opacity: 0.45;
-  cursor: default;
+.owner .button-ink:active,
+.desk .scr .hot:active {
+  background: color-mix(in srgb, var(--ink) 74%, var(--enamel));
 }
 
 /* The patient's phone bar would cover the story, so Book stays in the header. */
@@ -47,28 +47,6 @@
 /* One WhatsApp button on this page: the one for owners. */
 .owner .foot .contact {
   display: none;
-}
-
-/* ---- One tooth on its own ---- */
-.one-tooth {
-  display: block;
-  overflow: visible;
-}
-.one-tooth .cusp {
-  fill: color-mix(in srgb, var(--dye) 84%, var(--enamel));
-}
-.one-tooth .groove {
-  stroke: color-mix(in srgb, var(--dye) 62%, var(--wine));
-  stroke-width: 1.5;
-}
-.tooth.is-healed .enamel {
-  fill: var(--healed);
-}
-.one-tooth .is-healed .cusp {
-  fill: color-mix(in srgb, var(--healed) 84%, var(--enamel));
-}
-.one-tooth .is-healed .groove {
-  stroke: color-mix(in srgb, var(--healed) 62%, var(--ink));
 }
 
 /* ---- Opening ---- */

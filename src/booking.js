@@ -22,6 +22,8 @@ import {
   whatsappLink,
 } from './booking-logic.js';
 
+const PICK_MS = calm ? 0 : 140; // an answer is seen to be chosen before the next question
+
 const heading = (text) => h('h2', { tabindex: -1 }, text);
 
 const choice = (label, isChosen, onclick, extra) =>
@@ -41,6 +43,17 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
     tooth: null, treatment: '', feel: '', since: '', flags: '', slot: 0, name: '', phone: '',
   };
   let dayShown = 0;
+  let picking = 0;
+
+  // Marks the pressed answer, then moves on.
+  function pick(e, next) {
+    const pressed = e.currentTarget;
+    for (const b of pressed.parentElement.children) {
+      b.setAttribute('aria-pressed', String(b === pressed));
+    }
+    clearTimeout(picking);
+    picking = setTimeout(() => go(next), PICK_MS);
+  }
 
   // ---- The screens ----
 
@@ -60,9 +73,9 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
       'div',
       { class: 'choices' },
       ...options.map((option) =>
-        choice(option, answers[key] === option, () => {
+        choice(option, answers[key] === option, (e) => {
           answers[key] = option;
-          go(step + 1);
+          pick(e, step + 1);
         }),
       ),
     ),
@@ -107,9 +120,9 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
       dayButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === dayShown)));
       list.replaceChildren(
         ...(days[dayShown]?.slots ?? []).map((slot) =>
-          choice(timeLabel(slot), slot === answers.slot, () => {
+          choice(timeLabel(slot), slot === answers.slot, (e) => {
             answers.slot = slot;
-            go(step + 1);
+            pick(e, step + 1);
           }),
         ),
       );
@@ -194,8 +207,14 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
   function summary() {
     const message = buildMessage(config.clinicName, answers);
     const link = whatsappLink(config.whatsappNumber, message);
+    const hasTooth = !answers.treatment && answers.tooth !== NOT_SURE;
     const top = [
-      heading('Is this right?'),
+      h(
+        'div',
+        { class: 'ready' },
+        hasTooth ? drawTooth(answers.tooth) : null,
+        heading('Your message is ready.'),
+      ),
       summaryList([
         ['Name', readName(answers.name).value],
         ['Phone', readIndianMobile(answers.phone).value],
@@ -265,10 +284,11 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
   function subject() {
     const name = answers.treatment || toothName(answers.tooth);
     const known = answers.treatment || answers.tooth !== NOT_SURE;
+    const marked = known && !answers.treatment && stepsFor(answers)[step] !== 'summary'; // there it is shown large
     return h(
       'div',
       { class: 'booking-subject' },
-      h('p', { class: known ? 'booking-name is-chosen' : 'booking-name' }, known && !answers.treatment ? drawTooth(answers.tooth) : null, name),
+      h('p', { class: 'booking-name' }, marked ? drawTooth(answers.tooth) : null, name),
       answers.treatment
         ? null
         : h('p', { class: 'booking-hint' }, 'Tap another tooth to change it.'),
@@ -284,6 +304,8 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
 
   // Shows the step asked for, or the furthest one the answers allow.
   function draw(wanted, { focus = true } = {}) {
+    clearTimeout(picking);
+    const before = step;
     step = Math.min(wanted, furthestStep(answers));
     const steps = stepsFor(answers);
     const stopped = steps[step] === 'time' && answers.flags !== 'No';
@@ -313,10 +335,28 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
       ),
       h('div', { class: 'booking-body' }, ...screens[steps[step]](step).filter(Boolean)),
     );
+    if (before !== null && before !== step) slide(step > before ? 1 : -1, steps[step] === 'summary');
     if (focus) {
       panel.scrollTop = 0;
       panel.querySelector('h2').focus({ preventScroll: true });
     }
+  }
+
+  // The next question comes in from the right, an earlier one from the left. The last
+  // screen settles instead: first the tooth, then the answers, one under the other.
+  function slide(way, isLast) {
+    if (calm) return;
+    const body = panel.querySelector('.booking-body');
+    const enter = (el, from, duration, delay = 0) =>
+      el?.animate(
+        { opacity: [0, 1], transform: [from, 'none'] },
+        { duration, delay, easing: EASE, fill: 'backwards' },
+      );
+    if (!isLast) return enter(body, `translateX(${way * 24}px)`, 220);
+    enter(body.querySelector('.ready .one-tooth'), 'scale(1.18)', 420);
+    body.querySelectorAll('.summary > div').forEach((row, i) => {
+      enter(row, 'translateY(8px)', 300, 80 + i * 45);
+    });
   }
 
   // ---- Opening, moving and closing ----
@@ -364,6 +404,7 @@ export function createBooking({ onOpen, onClose, onChangeTooth }) {
   });
   dialog.addEventListener('close', () => {
     step = null;
+    clearTimeout(picking);
     unlock?.();
     unlock = null;
     onClose();

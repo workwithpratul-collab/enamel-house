@@ -188,7 +188,7 @@ export function drawTooth(id) {
 }
 
 // `opening` plays the mouth opening and calls onOpen once it is open.
-export function createMouth2d(host, { chosen, opening, onChoose, onOpen }) {
+export function createMouth2d(host, { chosen, opening, onChoose, onOpen, onHover }) {
   const upper = drawJaw(upperRow, SIZES.upper, -1);
   const lower = drawJaw(lowerRow, SIZES.lower, 1);
   const root = svg(
@@ -259,6 +259,12 @@ export function createMouth2d(host, { chosen, opening, onChoose, onOpen }) {
   for (const type of ['pointerup', 'pointercancel', 'pointerleave']) {
     root.addEventListener(type, () => (drag = null));
   }
+
+  root.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || drag) return;
+    onHover?.(e.target.closest('.tooth')?.dataset.tooth ?? null);
+  });
+  root.addEventListener('pointerleave', () => onHover?.(null));
 
   // ---- Tapping. The nearest tooth wins, so a fingertip need not be exact. ----
   root.addEventListener('click', (e) => {

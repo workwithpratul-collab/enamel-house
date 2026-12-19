@@ -127,7 +127,10 @@ export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove,
     if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
     return onPage(mesh.localToWorld(mesh.geometry.boundingBox.getCenter(new Vector3())));
   };
-  const point = () => (current && studio.isShowing(world) ? middleOf(current) : null);
+  const point = (id) => {
+    const mesh = teeth.get(id);
+    return mesh && studio.isShowing(world) ? middleOf(mesh) : null;
+  };
 
   // The height on the page that lies between the two jaws, at the front.
   const gap = () => onPage(new Vector3(0, -0.12, 2)).y;
@@ -155,7 +158,7 @@ export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove,
     hovered = mesh;
     if (hovered && hovered !== current) hovered.material = pointed;
     canvas.style.cursor = mesh ? 'pointer' : '';
-    onHover?.(mesh && mesh !== current ? mesh.userData.id : null, mesh && middleOf(mesh));
+    onHover?.(mesh?.userData.id ?? null);
     wake();
   };
 
@@ -184,7 +187,7 @@ export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove,
   listen('pointerup', (e) => {
     const tapped = drag && !drag.moved && toothAt(e);
     drag = null;
-    canvas.style.cursor = '';
+    canvas.style.cursor = tapped && e.pointerType === 'mouse' ? 'pointer' : '';
     if (tapped) onChoose(tapped);
   });
   listen('pointercancel', () => (drag = null));

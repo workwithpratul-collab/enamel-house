@@ -129,8 +129,32 @@ textarea {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
+/* Every control answers a press, on a phone as well as with a mouse. */
 .button:active {
   translate: 0 1px;
+}
+.button:not(.button-line, .button-quiet):active {
+  background: var(--wine-shade);
+}
+.button-line:active {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+:is(a:not(.button), summary, .button-quiet, .price-row, .worry button, .treat-choices button):active {
+  opacity: 0.7;
+}
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+  translate: none;
+}
+.button,
+.choice,
+.field {
+  transition:
+    background-color 120ms linear,
+    border-color 120ms linear,
+    color 120ms linear;
 }
 .label {
   display: block;
@@ -153,8 +177,13 @@ textarea {
   .button-line:hover {
     background: color-mix(in srgb, currentColor 10%, transparent);
   }
-  .button-quiet:hover {
+  .button-quiet:hover,
+  a:not(.button):hover,
+  summary:hover {
     text-decoration-thickness: 2px;
+  }
+  .field:hover {
+    border-color: var(--rose);
   }
 }
 
@@ -337,6 +366,28 @@ textarea {
   stroke-width: 3.5;
 }
 
+/* One tooth drawn on its own. */
+.one-tooth {
+  display: block;
+  overflow: visible;
+}
+.one-tooth .cusp {
+  fill: color-mix(in srgb, var(--dye) 84%, var(--enamel));
+}
+.one-tooth .groove {
+  stroke: color-mix(in srgb, var(--dye) 62%, var(--wine));
+  stroke-width: 1.5;
+}
+.tooth.is-healed .enamel {
+  fill: var(--healed);
+}
+.one-tooth .is-healed .cusp {
+  fill: color-mix(in srgb, var(--healed) 84%, var(--enamel));
+}
+.one-tooth .is-healed .groove {
+  stroke: color-mix(in srgb, var(--healed) 62%, var(--ink));
+}
+
 /* ---- First screen, phone ---- */
 .hero {
   position: relative;
@@ -451,7 +502,7 @@ textarea {
   letter-spacing: -0.02em;
 }
 /* Dye on gum is too faint for words, so the name stays wine and a small dye tooth marks it. */
-.booking-name.is-chosen {
+.booking-name {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -499,6 +550,13 @@ textarea {
   border-bottom: 1px solid var(--line);
   font-size: 1.5rem;
   letter-spacing: -0.02em;
+  transition:
+    background-color 120ms linear,
+    color 120ms linear,
+    padding 140ms var(--ease);
+}
+.choice[aria-pressed='false']:active {
+  background: var(--gum);
 }
 .choices .choice[aria-pressed='true'] {
   padding-left: 1rem;
@@ -554,6 +612,16 @@ textarea {
   :is(.days, .times) .choice[aria-pressed='false']:hover {
     border-color: var(--wine);
   }
+}
+/* The last screen: the chosen tooth, large, over the finished message. */
+.ready {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+.ready .one-tooth {
+  width: 5.5rem;
+  margin-left: -0.5rem; /* the drawing has air around it */
 }
 .summary {
   border-top: 1px solid var(--line);
