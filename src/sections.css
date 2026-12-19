@@ -973,7 +973,7 @@ section h2 {
   }
   .visit-note {
     align-self: end;
-    padding: 3rem var(--side) 0.5rem 5vw;
+    padding: 3rem var(--side) 3rem 5vw;
   }
 
   .shy {

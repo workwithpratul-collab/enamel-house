@@ -404,7 +404,6 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding-top: 0.15em;
   border-top: 2px solid currentColor;
   font-size: clamp(2.5rem, 12.2vw, 12rem);
   white-space: nowrap;
@@ -412,6 +411,7 @@
   line-height: 0.92;
   letter-spacing: -0.055em;
   text-decoration: none;
+  padding-block: 0.12em 0.2em; /* room for the tail of a p above the line */
 }
 .next a span {
   font-size: clamp(1rem, 2.2vw, 2rem);

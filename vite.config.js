@@ -14,7 +14,7 @@ const partials = {
   },
 };
 
-const pages = ['index', 'implants', 'teeth-alignment', 'root-canal', 'how-it-works'];
+const pages = ['index', 'implants', 'teeth-alignment', 'root-canal', 'how-it-works', '404'];
 
 export default defineConfig({
   base: './',

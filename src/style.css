@@ -95,6 +95,12 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+  caret-color: var(--wine);
+}
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent; /* each has a pressed state of its own */
 }
 .sr-only {
   position: absolute;

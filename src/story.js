@@ -143,8 +143,8 @@ function cross(from) {
         if (heals) draw(from, { isNew: true });
         draw(to, { isNew: true });
         tellScene();
-        arrive(to);
-        if (heals) arrive(from);
+        arrive(to, heals);
+        if (heals) arrive(from, heals);
       },
     })
     .to(traveller, {
@@ -161,16 +161,29 @@ function cross(from) {
       press.at = gsap.getProperty(traveller, along);
     })
     .to(press, { push: 0, duration: 0.45, ease: 'power3.out' })
-    .to(traveller, { ...end, duration: 0.6, ease: 'power2.inOut' }, '<');
+    .to(traveller, { ...end, scale: end.scale * 1.12, duration: 0.6, ease: 'power2.inOut' }, '<')
+    // It lands a touch large and settles into its exact place.
+    .to(traveller, { scale: end.scale, duration: 0.24, ease: 'power3.out' });
 }
 
-function arrive(side) {
+function arrive(side, heals) {
   const host = hosts[side];
+  // At the very end the tooth turns from dye to healed first. Its word follows.
+  if (heals) {
+    for (const part of host.querySelectorAll('.is-healed path')) {
+      const paint = part.matches('.groove') ? 'stroke' : 'fill';
+      part.animate(
+        { [paint]: ['#c4006a', getComputedStyle(part)[paint]] },
+        { duration: 700, easing: 'ease-in-out' },
+      );
+    }
+  }
   // The tooth has landed and stays put. Only the words beside it move in.
   const fresh = [...host.querySelectorAll('.is-new')].flatMap((el) =>
     el.querySelector('.one-tooth') ? [...el.children].filter((c) => !c.matches('.one-tooth')) : el,
   );
-  if (fresh.length) gsap.from(fresh, { opacity: 0, y: 14, duration: 0.45, ease: 'power3.out' });
+  const delay = heals ? 0.5 : 0;
+  if (fresh.length) gsap.from(fresh, { opacity: 0, y: 14, duration: 0.45, delay, ease: 'power3.out' });
   const sum = host.querySelector('[data-to]');
   if (sum) roll(sum, Number(sum.dataset.from), Number(sum.dataset.to));
 }

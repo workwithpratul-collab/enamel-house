@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#FFD6DC" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23FFD6DC%22%2F%3E%3Cpath%20transform%3D%22translate(4.98%203.82)%20scale(0.58)%22%20d%3D%22M19%201%2036%2015v13c0%207-2%2013-6%2013-5%200-4-12-11-12S13%2041%208%2041c-4%200-6-6-6-13V15Z%22%20fill%3D%22%234A1528%22%2F%3E%3C%2Fsvg%3E" />
+    <title>Page not found | Enamel House</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!-- This page can be shown at any address, however deep, so it brings everything with it. -->
+    <style>
+      :root {
+        --gum: #ffd6dc;
+        --rose: #cb7087;
+        --wine: #4a1528;
+        --enamel: #fbfaf7;
+        --side: clamp(1rem, 4.5vw, 4rem);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        min-height: 100svh;
+        overflow-x: clip;
+        background:
+          radial-gradient(58% 46% at 64% 40%, #ffe9ec, transparent 100%),
+          linear-gradient(to bottom, var(--gum) 45%, #efa9b7 100%) var(--gum);
+        color: var(--wine);
+        font: 400 1.1875rem/1.45 'Anek Latin', system-ui, sans-serif;
+      }
+      header {
+        padding: 0.75rem var(--side);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        min-height: 2.75rem;
+        color: inherit;
+        font-size: 1.375rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        text-decoration: none;
+      }
+      .brand svg {
+        width: 1.9rem;
+        height: 2.1rem;
+      }
+      main {
+        display: contents;
+      }
+      .words {
+        padding: 0.5rem var(--side) 0;
+      }
+      h1 {
+        font-size: clamp(3rem, 15.6vw, 5.5rem);
+        font-weight: 500;
+        line-height: 0.86;
+        letter-spacing: -0.05em;
+      }
+      p {
+        max-width: 30ch;
+        margin: 1.25rem 0;
+        text-wrap: pretty;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 3.5rem;
+        padding: 0.5rem 1.25rem;
+        border-radius: 6px;
+        background: var(--wine);
+        color: var(--enamel);
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 120ms linear;
+      }
+      .button:active {
+        background: #310c19;
+        translate: 0 1px;
+      }
+      :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+      }
+      @media (hover: hover) {
+        .button:hover {
+          background: color-mix(in srgb, var(--wine) 86%, var(--enamel));
+        }
+      }
+      .mouth {
+        display: block;
+        align-self: center;
+        justify-self: center;
+        width: min(100%, 26rem);
+        padding: 1.5rem var(--side);
+      }
+      .gum {
+        fill: none;
+        stroke: var(--rose);
+        stroke-width: 62;
+        stroke-linecap: round;
+      }
+      .palate {
+        fill: color-mix(in srgb, var(--rose) 45%, var(--gum));
+      }
+      .tongue {
+        fill: color-mix(in srgb, var(--rose) 70%, var(--gum));
+      }
+      .e {
+        fill: var(--enamel);
+      }
+      .g {
+        fill: none;
+        stroke: color-mix(in srgb, var(--rose) 45%, var(--enamel));
+        stroke-width: 1.6;
+        stroke-linecap: round;
+      }
+      @media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
+        body {
+          grid-template: auto 1fr / 1fr 43%;
+        }
+        header {
+          grid-column: 1 / 3;
+        }
+        .words {
+          align-self: center;
+          padding-bottom: 4rem;
+        }
+        h1 {
+          font-size: min(8.9vw, 23svh);
+        }
+        .button {
+          width: 24rem;
+          max-width: 100%;
+        }
+        .mouth {
+          width: auto;
+          max-width: 100%;
+          height: min(80svh, 40vw);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" data-home href="/">
+        <svg viewBox="0 0 38 42" aria-hidden="true"><path fill="currentColor" d="M19 1 36 15v13c0 7-2 13-6 13-5 0-4-12-11-12S13 41 8 41c-4 0-6-6-6-13V15Z" /></svg>
+        Enamel House
+      </a>
+    </header>
+    <main>
+      <div class="words">
+        <h1>There’s a gap here.</h1>
+        <p>This page has moved or was never here. Everything else is where you left it.</p>
+        <a class="button" data-home href="/">Back to the homepage</a>
+      </div>
+      <svg viewBox="-180 -180 360 360" class="mouth" aria-hidden="true">
+          <g transform="matrix(1 0 0 1 0 0)"><ellipse class="palate" cx="0" cy="-78" rx="112" ry="75"></ellipse>
+          <path class="gum" d="M-142.8 -37.1A146 140 0 0 1 142.8 -37.1"></path>
+          <g transform="translate(-144.6 -27) rotate(-81.9)"><path class="e" d="M-17.5 -11.7C-16.4 -15.2 -12.6 -20 -9.6 -21.3C-6.7 -22.5 -3.2 -19.3 0 -19.3C3.2 -19.3 6.7 -22.5 9.6 -21.3C12.6 -20 16.4 -15.2 17.5 -11.7C18.7 -8.2 16.5 -3.9 16.5 0C16.5 3.9 18.7 8.2 17.5 11.7C16.4 15.2 12.6 20 9.6 21.3C6.7 22.5 3.2 19.3 0 19.3C-3.2 19.3 -6.7 22.5 -9.6 21.3C-12.6 20 -16.4 15.2 -17.5 11.7C-18.7 8.2 -16.5 3.9 -16.5 0C-16.5 -3.9 -18.7 -8.2 -17.5 -11.7Z"></path><path class="g" d="M-10.5 -0.9Q0 2.6 10.5 -0.9M0.7 -11.9Q-0.7 0 0.7 11.9"></path></g>
+          <g transform="translate(-134.3 -62.9) rotate(-66)"><path class="e" d="M-18.3 -12.1C-17.1 -15.8 -13.1 -20.7 -10.1 -22.1C-7 -23.4 -3.4 -20.1 0 -20.1C3.4 -20.1 7 -23.4 10.1 -22.1C13.1 -20.7 17.1 -15.8 18.3 -12.1C19.5 -8.5 17.2 -4 17.2 0C17.2 4 19.5 8.5 18.3 12.1C17.1 15.8 13.1 20.7 10.1 22.1C7 23.4 3.4 20.1 0 20.1C-3.4 20.1 -7 23.4 -10.1 22.1C-13.1 20.7 -17.1 15.8 -18.3 12.1C-19.5 8.5 -17.2 4 -17.2 0C-17.2 -4 -19.5 -8.5 -18.3 -12.1Z"></path><path class="g" d="M-11 -0.9Q0 2.6 11 -0.9M0.7 -12.4Q-0.7 0 0.7 12.4"></path></g>
+          <g transform="translate(-117.2 -91.5) rotate(-52.2)"><path class="e" d="M-13.2 -6.3C-12.4 -10.1 -10.4 -14.3 -8.2 -16.2C-6 -18.2 -2.7 -18.1 0 -18.1C2.7 -18.1 6 -18.2 8.2 -16.2C10.4 -14.3 12.4 -10.1 13.2 -6.3C13.9 -2.6 13.8 2.6 12.9 6.3C12 10.1 10.1 14.3 8 16.2C5.8 18.2 2.7 18.1 0 18.1C-2.7 18.1 -5.8 18.2 -8 16.2C-10.1 14.3 -12 10.1 -12.9 6.3C-13.8 2.6 -13.9 -2.6 -13.2 -6.3Z"></path><path class="g" d="M-6.9 0Q0 2.9 6.9 0"></path></g>
+          <g transform="translate(-97.1 -112.5) rotate(-40.5)"><path class="e" d="M-13.2 -6.3C-12.4 -10.1 -10.4 -14.3 -8.2 -16.2C-6 -18.2 -2.7 -18.1 0 -18.1C2.7 -18.1 6 -18.2 8.2 -16.2C10.4 -14.3 12.4 -10.1 13.2 -6.3C13.9 -2.6 13.8 2.6 12.9 6.3C12 10.1 10.1 14.3 8 16.2C5.8 18.2 2.7 18.1 0 18.1C-2.7 18.1 -5.8 18.2 -8 16.2C-10.1 14.3 -12 10.1 -12.9 6.3C-13.8 2.6 -13.9 -2.6 -13.2 -6.3Z"></path><path class="g" d="M-6.9 0Q0 2.9 6.9 0"></path></g>
+          <g transform="translate(-73 -129.2) rotate(-29)"><path class="e" d="M-14.5 -1.6C-14.7 -5.8 -11.4 -10.1 -9 -12.8C-6.6 -15.5 -3 -17.8 0 -17.8C3 -17.8 6.6 -15.5 9 -12.8C11.4 -10.1 14.7 -5.8 14.5 -1.6C14.3 2.5 10.4 9.3 8 12.3C5.6 15.4 2.7 16.4 0 16.4C-2.7 16.4 -5.6 15.4 -8 12.3C-10.4 9.3 -14.3 2.5 -14.5 -1.6Z"></path><path class="g" d="M-7.2 0Q0 -4.9 7.2 0"></path></g>
+          <g transform="translate(-45.8 -140.9) rotate(-17.6)"><path class="e" d="M-13.3 -4.6C-13.7 -8.1 -11.6 -10.2 -9.3 -11.6C-7.1 -13.1 -3.1 -13.2 0 -13.2C3.1 -13.2 7.1 -13.1 9.3 -11.6C11.6 -10.2 13.7 -8.1 13.3 -4.6C13 -1.1 9.6 6.3 7.3 9.3C5.1 12.2 2.4 13.2 0 13.2C-2.4 13.2 -5.1 12.2 -7.3 9.3C-9.6 6.3 -13 -1.1 -13.3 -4.6Z"></path><path class="g" d="M-7.7 -4Q0 -5.8 7.7 -4"></path></g>
+          <g transform="translate(-16 -147.2) rotate(-6)"><path class="e" d="M-15.6 -5.1C-16 -8.9 -13.5 -11.1 -10.9 -12.7C-8.3 -14.3 -3.6 -14.4 0 -14.4C3.6 -14.4 8.3 -14.3 10.9 -12.7C13.5 -11.1 16 -8.9 15.6 -5.1C15.2 -1.3 11.2 6.9 8.6 10.1C6 13.4 2.9 14.4 0 14.4C-2.9 14.4 -6 13.4 -8.6 10.1C-11.2 6.9 -15.2 -1.3 -15.6 -5.1Z"></path><path class="g" d="M-9.1 -4.3Q0 -6.4 9.1 -4.3"></path></g>
+          <g transform="translate(16.8 -147.1) rotate(6.3)"><path class="e" d="M-15.6 -5.1C-16 -8.9 -13.5 -11.1 -10.9 -12.7C-8.3 -14.3 -3.6 -14.4 0 -14.4C3.6 -14.4 8.3 -14.3 10.9 -12.7C13.5 -11.1 16 -8.9 15.6 -5.1C15.2 -1.3 11.2 6.9 8.6 10.1C6 13.4 2.9 14.4 0 14.4C-2.9 14.4 -6 13.4 -8.6 10.1C-11.2 6.9 -15.2 -1.3 -15.6 -5.1Z"></path><path class="g" d="M-9.1 -4.3Q0 -6.4 9.1 -4.3"></path></g>
+          <g transform="translate(46.6 -140.7) rotate(17.9)"><path class="e" d="M-13.3 -4.6C-13.7 -8.1 -11.6 -10.2 -9.3 -11.6C-7.1 -13.1 -3.1 -13.2 0 -13.2C3.1 -13.2 7.1 -13.1 9.3 -11.6C11.6 -10.2 13.7 -8.1 13.3 -4.6C13 -1.1 9.6 6.3 7.3 9.3C5.1 12.2 2.4 13.2 0 13.2C-2.4 13.2 -5.1 12.2 -7.3 9.3C-9.6 6.3 -13 -1.1 -13.3 -4.6Z"></path><path class="g" d="M-7.7 -4Q0 -5.8 7.7 -4"></path></g>
+          <g transform="translate(73.7 -128.9) rotate(29.3)"><path class="e" d="M-14.5 -1.6C-14.7 -5.8 -11.4 -10.1 -9 -12.8C-6.6 -15.5 -3 -17.8 0 -17.8C3 -17.8 6.6 -15.5 9 -12.8C11.4 -10.1 14.7 -5.8 14.5 -1.6C14.3 2.5 10.4 9.3 8 12.3C5.6 15.4 2.7 16.4 0 16.4C-2.7 16.4 -5.6 15.4 -8 12.3C-10.4 9.3 -14.3 2.5 -14.5 -1.6Z"></path><path class="g" d="M-7.2 0Q0 -4.9 7.2 0"></path></g>
+          <g transform="translate(97.7 -112) rotate(40.8)"><path class="e" d="M-13.2 -6.3C-12.4 -10.1 -10.4 -14.3 -8.2 -16.2C-6 -18.2 -2.7 -18.1 0 -18.1C2.7 -18.1 6 -18.2 8.2 -16.2C10.4 -14.3 12.4 -10.1 13.2 -6.3C13.9 -2.6 13.8 2.6 12.9 6.3C12 10.1 10.1 14.3 8 16.2C5.8 18.2 2.7 18.1 0 18.1C-2.7 18.1 -5.8 18.2 -8 16.2C-10.1 14.3 -12 10.1 -12.9 6.3C-13.8 2.6 -13.9 -2.6 -13.2 -6.3Z"></path><path class="g" d="M-6.9 0Q0 2.9 6.9 0"></path></g>
+          <g transform="translate(117.7 -90.9) rotate(52.5)"><path class="e" d="M-13.2 -6.3C-12.4 -10.1 -10.4 -14.3 -8.2 -16.2C-6 -18.2 -2.7 -18.1 0 -18.1C2.7 -18.1 6 -18.2 8.2 -16.2C10.4 -14.3 12.4 -10.1 13.2 -6.3C13.9 -2.6 13.8 2.6 12.9 6.3C12 10.1 10.1 14.3 8 16.2C5.8 18.2 2.7 18.1 0 18.1C-2.7 18.1 -5.8 18.2 -8 16.2C-10.1 14.3 -12 10.1 -12.9 6.3C-13.8 2.6 -13.9 -2.6 -13.2 -6.3Z"></path><path class="g" d="M-6.9 0Q0 2.9 6.9 0"></path></g>
+          <g transform="translate(134.6 -62.3) rotate(66.3)"><path class="e" d="M-18.3 -12.1C-17.1 -15.8 -13.1 -20.7 -10.1 -22.1C-7 -23.4 -3.4 -20.1 0 -20.1C3.4 -20.1 7 -23.4 10.1 -22.1C13.1 -20.7 17.1 -15.8 18.3 -12.1C19.5 -8.5 17.2 -4 17.2 0C17.2 4 19.5 8.5 18.3 12.1C17.1 15.8 13.1 20.7 10.1 22.1C7 23.4 3.4 20.1 0 20.1C-3.4 20.1 -7 23.4 -10.1 22.1C-13.1 20.7 -17.1 15.8 -18.3 12.1C-19.5 8.5 -17.2 4 -17.2 0C-17.2 -4 -19.5 -8.5 -18.3 -12.1Z"></path><path class="g" d="M-11 -0.9Q0 2.6 11 -0.9M0.7 -12.4Q-0.7 0 0.7 12.4"></path></g>
+          <g transform="translate(144.8 -26.3) rotate(82.2)"><path class="e" d="M-17.5 -11.7C-16.4 -15.2 -12.6 -20 -9.6 -21.3C-6.7 -22.5 -3.2 -19.3 0 -19.3C3.2 -19.3 6.7 -22.5 9.6 -21.3C12.6 -20 16.4 -15.2 17.5 -11.7C18.7 -8.2 16.5 -3.9 16.5 0C16.5 3.9 18.7 8.2 17.5 11.7C16.4 15.2 12.6 20 9.6 21.3C6.7 22.5 3.2 19.3 0 19.3C-3.2 19.3 -6.7 22.5 -9.6 21.3C-12.6 20 -16.4 15.2 -17.5 11.7C-18.7 8.2 -16.5 3.9 -16.5 0C-16.5 -3.9 -18.7 -8.2 -17.5 -11.7Z"></path><path class="g" d="M-10.5 -0.9Q0 2.6 10.5 -0.9M0.7 -11.9Q-0.7 0 0.7 11.9"></path></g></g>
+          <g transform="matrix(1 0 0 1 0 0)"><ellipse class="tongue" cx="0" cy="66" rx="86" ry="62"></ellipse>
+          <path class="gum" d="M-142.8 37.1A146 140 0 0 0 142.8 37.1"></path>
+          <g transform="translate(-144.4 28.5) rotate(-98.8)"><path class="e" d="M-18.8 -11.6C-17.6 -15.1 -13.5 -19.8 -10.4 -21.1C-7.2 -22.3 -3.5 -19.2 0 -19.2C3.5 -19.2 7.2 -22.3 10.4 -21.1C13.5 -19.8 17.6 -15.1 18.8 -11.6C20.1 -8.1 17.7 -3.9 17.7 0C17.7 3.9 20.1 8.1 18.8 11.6C17.6 15.1 13.5 19.8 10.4 21.1C7.2 22.3 3.5 19.2 0 19.2C-3.5 19.2 -7.2 22.3 -10.4 21.1C-13.5 19.8 -17.6 15.1 -18.8 11.6C-20.1 8.1 -17.7 3.9 -17.7 0C-17.7 -3.9 -20.1 -8.1 -18.8 -11.6Z"></path><path class="g" d="M-11.3 -0.8Q0 2.5 11.3 -0.8M0.8 -11.8Q-0.8 0 0.8 11.8"></path></g>
+          <g transform="translate(-132.4 66.9) rotate(-115.8)"><path class="e" d="M-19.6 -11.8C-18.3 -15.4 -14.1 -20.2 -10.8 -21.5C-7.5 -22.8 -3.6 -19.5 0 -19.5C3.6 -19.5 7.5 -22.8 10.8 -21.5C14.1 -20.2 18.3 -15.4 19.6 -11.8C20.9 -8.2 18.4 -3.9 18.4 0C18.4 3.9 20.9 8.2 19.6 11.8C18.3 15.4 14.1 20.2 10.8 21.5C7.5 22.8 3.6 19.5 0 19.5C-3.6 19.5 -7.5 22.8 -10.8 21.5C-14.1 20.2 -18.3 15.4 -19.6 11.8C-20.9 8.2 -18.4 3.9 -18.4 0C-18.4 -3.9 -20.9 -8.2 -19.6 -11.8Z"></path><path class="g" d="M-11.8 -0.9Q0 2.6 11.8 -0.9M0.8 -12Q-0.8 0 0.8 12"></path></g>
+          <g transform="translate(-113 96.7) rotate(-130.5)"><path class="e" d="M-13.9 -6.1C-13.1 -9.7 -11 -13.7 -8.7 -15.6C-6.4 -17.5 -2.9 -17.3 0 -17.3C2.9 -17.3 6.4 -17.5 8.7 -15.6C11 -13.7 13.1 -9.7 13.9 -6.1C14.8 -2.5 14.6 2.5 13.6 6.1C12.7 9.7 10.7 13.7 8.4 15.6C6.1 17.5 2.8 17.3 0 17.3C-2.8 17.3 -6.1 17.5 -8.4 15.6C-10.7 13.7 -12.7 9.7 -13.6 6.1C-14.6 2.5 -14.8 -2.5 -13.9 -6.1Z"></path><path class="g" d="M-7.3 0Q0 2.8 7.3 0"></path></g>
+          <g transform="translate(-91.3 117.3) rotate(-142.5)"><path class="e" d="M-13.6 -5.8C-12.8 -9.2 -10.7 -13.1 -8.5 -14.9C-6.2 -16.7 -2.8 -16.5 0 -16.5C2.8 -16.5 6.2 -16.7 8.5 -14.9C10.7 -13.1 12.8 -9.2 13.6 -5.8C14.4 -2.3 14.2 2.3 13.3 5.8C12.4 9.2 10.4 13.1 8.2 14.9C6 16.7 2.7 16.5 0 16.5C-2.7 16.5 -6 16.7 -8.2 14.9C-10.4 13.1 -12.4 9.2 -13.3 5.8C-14.2 2.3 -14.4 -2.3 -13.6 -5.8Z"></path><path class="g" d="M-7.1 0Q0 2.6 7.1 0"></path></g>
+          <g transform="translate(-65.6 133.1) rotate(-154.3)"><path class="e" d="M-14.1 -1.6C-14.3 -5.7 -11.1 -9.9 -8.8 -12.6C-6.4 -15.2 -2.9 -17.4 0 -17.4C2.9 -17.4 6.4 -15.2 8.8 -12.6C11.1 -9.9 14.3 -5.7 14.1 -1.6C14 2.5 10.1 9.1 7.8 12.1C5.4 15 2.6 16.1 0 16.1C-2.6 16.1 -5.4 15 -7.8 12.1C-10.1 9.1 -14 2.5 -14.1 -1.6Z"></path><path class="g" d="M-7.1 0Q0 -4.8 7.1 0"></path></g>
+          <g transform="translate(-39.3 142.8) rotate(-165)"><path class="e" d="M-12.9 -4.8C-13.3 -8.4 -11.2 -10.5 -9.1 -12C-6.9 -13.5 -3 -13.6 0 -13.6C3 -13.6 6.9 -13.5 9.1 -12C11.2 -10.5 13.3 -8.4 12.9 -4.8C12.6 -1.2 9.3 6.5 7.1 9.5C5 12.6 2.4 13.6 0 13.6C-2.4 13.6 -5 12.6 -7.1 9.5C-9.3 6.5 -12.6 -1.2 -12.9 -4.8Z"></path><path class="g" d="M-7.5 -4.1Q0 -6 7.5 -4.1"></path></g>
+          <g transform="translate(-13 147.4) rotate(-175.1)"><path class="e" d="M-12.6 -4.6C-12.9 -8.1 -10.9 -10.2 -8.8 -11.6C-6.7 -13.1 -2.9 -13.2 0 -13.2C2.9 -13.2 6.7 -13.1 8.8 -11.6C10.9 -10.2 12.9 -8.1 12.6 -4.6C12.2 -1.1 9 6.3 6.9 9.3C4.8 12.2 2.3 13.2 0 13.2C-2.3 13.2 -4.8 12.2 -6.9 9.3C-9 6.3 -12.2 -1.1 -12.6 -4.6Z"></path><path class="g" d="M-7.3 -4Q0 -5.8 7.3 -4"></path></g>
+          <g transform="translate(13.7 147.4) rotate(174.8)"><path class="e" d="M-12.6 -4.6C-12.9 -8.1 -10.9 -10.2 -8.8 -11.6C-6.7 -13.1 -2.9 -13.2 0 -13.2C2.9 -13.2 6.7 -13.1 8.8 -11.6C10.9 -10.2 12.9 -8.1 12.6 -4.6C12.2 -1.1 9 6.3 6.9 9.3C4.8 12.2 2.3 13.2 0 13.2C-2.3 13.2 -4.8 12.2 -6.9 9.3C-9 6.3 -12.2 -1.1 -12.6 -4.6Z"></path><path class="g" d="M-7.3 -4Q0 -5.8 7.3 -4"></path></g>
+          <g transform="translate(40 142.6) rotate(164.7)"><path class="e" d="M-12.9 -4.8C-13.3 -8.4 -11.2 -10.5 -9.1 -12C-6.9 -13.5 -3 -13.6 0 -13.6C3 -13.6 6.9 -13.5 9.1 -12C11.2 -10.5 13.3 -8.4 12.9 -4.8C12.6 -1.2 9.3 6.5 7.1 9.5C5 12.6 2.4 13.6 0 13.6C-2.4 13.6 -5 12.6 -7.1 9.5C-9.3 6.5 -12.6 -1.2 -12.9 -4.8Z"></path><path class="g" d="M-7.5 -4.1Q0 -6 7.5 -4.1"></path></g>
+          <g transform="translate(66.3 132.7) rotate(154)"><path class="e" d="M-14.1 -1.6C-14.3 -5.7 -11.1 -9.9 -8.8 -12.6C-6.4 -15.2 -2.9 -17.4 0 -17.4C2.9 -17.4 6.4 -15.2 8.8 -12.6C11.1 -9.9 14.3 -5.7 14.1 -1.6C14 2.5 10.1 9.1 7.8 12.1C5.4 15 2.6 16.1 0 16.1C-2.6 16.1 -5.4 15 -7.8 12.1C-10.1 9.1 -14 2.5 -14.1 -1.6Z"></path><path class="g" d="M-7.1 0Q0 -4.8 7.1 0"></path></g>
+          <g transform="translate(91.9 116.8) rotate(142.2)"><path class="e" d="M-13.6 -5.8C-12.8 -9.2 -10.7 -13.1 -8.5 -14.9C-6.2 -16.7 -2.8 -16.5 0 -16.5C2.8 -16.5 6.2 -16.7 8.5 -14.9C10.7 -13.1 12.8 -9.2 13.6 -5.8C14.4 -2.3 14.2 2.3 13.3 5.8C12.4 9.2 10.4 13.1 8.2 14.9C6 16.7 2.7 16.5 0 16.5C-2.7 16.5 -6 16.7 -8.2 14.9C-10.4 13.1 -12.4 9.2 -13.3 5.8C-14.2 2.3 -14.4 -2.3 -13.6 -5.8Z"></path><path class="g" d="M-7.1 0Q0 2.6 7.1 0"></path></g>
+          <g transform="translate(113.5 96.1) rotate(130.2)"><path class="e" d="M-13.9 -6.1C-13.1 -9.7 -11 -13.7 -8.7 -15.6C-6.4 -17.5 -2.9 -17.3 0 -17.3C2.9 -17.3 6.4 -17.5 8.7 -15.6C11 -13.7 13.1 -9.7 13.9 -6.1C14.8 -2.5 14.6 2.5 13.6 6.1C12.7 9.7 10.7 13.7 8.4 15.6C6.1 17.5 2.8 17.3 0 17.3C-2.8 17.3 -6.1 17.5 -8.4 15.6C-10.7 13.7 -12.7 9.7 -13.6 6.1C-14.6 2.5 -14.8 -2.5 -13.9 -6.1Z"></path><path class="g" d="M-7.3 0Q0 2.8 7.3 0"></path></g>
+          <g transform="translate(144.5 27.7) rotate(98.4)"><path class="e" d="M-18.8 -11.6C-17.6 -15.1 -13.5 -19.8 -10.4 -21.1C-7.2 -22.3 -3.5 -19.2 0 -19.2C3.5 -19.2 7.2 -22.3 10.4 -21.1C13.5 -19.8 17.6 -15.1 18.8 -11.6C20.1 -8.1 17.7 -3.9 17.7 0C17.7 3.9 20.1 8.1 18.8 11.6C17.6 15.1 13.5 19.8 10.4 21.1C7.2 22.3 3.5 19.2 0 19.2C-3.5 19.2 -7.2 22.3 -10.4 21.1C-13.5 19.8 -17.6 15.1 -18.8 11.6C-20.1 8.1 -17.7 3.9 -17.7 0C-17.7 -3.9 -20.1 -8.1 -18.8 -11.6Z"></path><path class="g" d="M-11.3 -0.8Q0 2.5 11.3 -0.8M0.8 -11.8Q-0.8 0 0.8 11.8"></path></g></g></svg>
+    </main>
+    <script>
+      // On GitHub Pages the site lives one folder down; everywhere else it starts at the top.
+      if (location.hostname.endsWith('.github.io')) {
+        const home = `/${location.pathname.split('/')[1]}/`;
+        for (const link of document.querySelectorAll('[data-home]')) link.href = home;
+      }
+    </script>
+  </body>
+</html>
