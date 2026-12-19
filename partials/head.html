@@ -12,6 +12,21 @@
       media="print"
       onload="this.media = 'all'"
     />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <script>
+      // Arriving at the homepage's treatments: its stage takes over from the page before.
+      addEventListener('pagereveal', (e) => {
+        if (!e.viewTransition || location.hash !== '#treatments') return;
+        document.documentElement.classList.add('carry-stage');
+        e.viewTransition.finished.finally(() => document.documentElement.classList.remove('carry-stage'));
+      });
+    </script>
     <link rel="stylesheet" href="./src/style.css" />
     <link rel="stylesheet" href="./src/sections.css" />
     <link rel="stylesheet" href="./src/pages.css" />

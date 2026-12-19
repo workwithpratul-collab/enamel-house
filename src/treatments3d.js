@@ -354,7 +354,7 @@ function buildTooth(studio, set, parts) {
 
 // `dark` is true on the wine background, where the floor needs a deeper shadow.
 export function createTreatments3d(studio, { dark }) {
-  const camera = new PerspectiveCamera(26, 1, 0.1, 100);
+  const camera = new PerspectiveCamera(26, 1, 1.5, 60);
   const { canvas } = studio;
   const built = new Map(); // 'mouth' or 'tooth36' -> { set, scene model }
   let mode = null;
@@ -388,10 +388,14 @@ export function createTreatments3d(studio, { dark }) {
   async function build(name) {
     if (!built.has(name)) {
       const parts = await studio.load(name);
-      const set = studio.newSet(name === 'mouth' ? -2.6 : -1.95);
+      const set =
+        name === 'mouth'
+          ? studio.newSet(-2.6, { reach: 6, contact: [0, 0.6, 8, 6] })
+          : studio.newSet(-1.95, { reach: 3.2, contact: [2, -0.5, 2.6, 2.2] });
       if (dark) {
         set.shade.color.set(0x16040b);
         set.shade.opacity = 0.5;
+        set.patch.material.color.set(0x16040b);
       }
       const model = (name === 'mouth' ? buildMouth : buildTooth)(studio, set, parts);
       built.set(name, { set, model });

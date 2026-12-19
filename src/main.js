@@ -7,6 +7,7 @@ import { createTreatments2d } from './treatments2d.js';
 import { createTreatmentStage } from './treatment-stage.js';
 import { createBooking } from './booking.js';
 import { createPlaces } from './places.js';
+import { dropCarried, readCarried, withCarried } from './carry.js';
 import { setUpSite } from './site.js';
 import { setUpPrices, setUpVisit, setUpWorries } from './home.js';
 import { $, calm, h, laptop } from './dom.js';
@@ -18,9 +19,12 @@ const stageSection = document.querySelector('[data-scene]');
 const pageTreatment = rig ? '' : scenes[stageSection.dataset.scene].name;
 
 setUpSite();
+const carried = readCarried(location.search);
+dropCarried();
 
 // ---- The chosen tooth. It lives here; a mouth view only shows it, so views can be swapped. ----
 let chosen = null;
+let picked = carried.tooth; // only a tooth the visitor chose goes along to the next page
 let mouth = null;
 
 function choose(id, { announce = true, face = false } = {}) {
@@ -31,6 +35,7 @@ function choose(id, { announce = true, face = false } = {}) {
   placeName();
   if (announce) $('announce').textContent = `Chosen: ${toothName(id)}`;
   booking.setTooth(id);
+  if (announce) picked = id === NOT_SURE ? null : id;
 }
 
 // ---- The name sits beside its tooth, joined by a line. Without a 3D tooth it rests below. ----
@@ -65,8 +70,8 @@ const places = createPlaces();
 let studio = null;
 let treatments = null; // the 3D or 2D view of the treatment scene
 let arrived = 0; // how far the mouth has come into the closing section
-const scene = h('div', { class: 'scene' });
-const treatment = createTreatmentStage(stageSection);
+const scene = document.querySelector('[data-scene-view]');
+const treatment = createTreatmentStage(stageSection, carried.stage);
 
 function showMouth(place) {
   if (rig.parentElement !== place) place.append(rig);
@@ -142,6 +147,32 @@ if (rig) {
   setUpPrices({ onBook: (name, e) => booking.open({ treatment: name }, middleOf(e.currentTarget)) });
   setUpVisit();
 }
+
+if (rig && carried.tooth) choose(carried.tooth, { announce: false });
+
+// ---- Links to other pages take the chosen tooth and the treatment's position along ----
+document.addEventListener(
+  'click',
+  (e) => {
+    const link = e.target.closest?.('a[href]');
+    const here = location.origin + location.pathname;
+    if (!link || !link.href.startsWith(location.origin)) return;
+    if (link.href.split(/[?#]/)[0] === here) return;
+    link.href = withCarried(link.href, {
+      tooth: picked,
+      stage: { mode: treatment.mode(), p: treatment.position() },
+    });
+  },
+  true,
+);
+addEventListener('pageswap', (e) => {
+  if (!rig || !e.viewTransition) return;
+  const box = stageSection.getBoundingClientRect();
+  const isInView = box.top < innerHeight / 2 && box.bottom > innerHeight / 2;
+  document.documentElement.classList.toggle('carry-stage', isInView);
+});
+// Coming back with the browser's Back button shows the page as it was left.
+addEventListener('pageshow', () => document.documentElement.classList.remove('carry-stage'));
 
 // ---- 3D or 2D ----
 const pointOutFirstTooth = () => chosen ?? choose(FIRST_TOOTH, { announce: false });

@@ -4,8 +4,12 @@ import { scenes, stageAt } from './treatments.js';
 import { calm, h } from './dom.js';
 
 const PLAY_MS = 1400;
+const FADE_MS = 250; // the still picture fades out before anything moves
+// How large each still is on a narrow screen, so it lies exactly under the 3D. See .still.
+const FIT = { align: 1.0833, implant: 1.05, root: 1.1304 };
 
-export function createTreatmentStage(section) {
+// `carried` is where the visitor had moved a treatment on the page before.
+export function createTreatmentStage(section, carried) {
   const find = (name) => section.querySelector(`[data-${name}]`);
   const slider = find('slider');
   const buttons = [...section.querySelectorAll('[data-mode]')];
@@ -20,6 +24,10 @@ export function createTreatmentStage(section) {
   let playing = 0;
   const played = new Set(); // treatments that have shown their first movement
   let loading = null;
+  if (carried && (buttons.length || carried.mode === mode)) {
+    position[carried.mode] = carried.p;
+    played.add(carried.mode);
+  }
 
   function words() {
     const stage = stageAt(mode, position[mode]);
@@ -59,6 +67,11 @@ export function createTreatmentStage(section) {
     words();
     const stage = stageAt(mode, position[mode]);
     says.textContent = `${scenes[mode].name}. ${stage.name}. ${stage.text}`;
+    const still = section.querySelector('.still:not(.is-gone)');
+    if (still && !view) {
+      still.style.setProperty('--fit', FIT[mode]);
+      still.firstElementChild.src = `./images/still-${mode}.webp`;
+    }
     loading = view?.show(mode, position[mode]);
     if (drive) drive(position[mode]);
     else play();
@@ -80,6 +93,7 @@ export function createTreatmentStage(section) {
       return;
     }
     await loading;
+    await new Promise((done) => setTimeout(done, FADE_MS));
     if (mode !== now || position[mode]) return; // moved on already
     let start;
     onStart?.();
@@ -100,6 +114,7 @@ export function createTreatmentStage(section) {
   });
   buttons.forEach((b) => b.addEventListener('click', () => choose(b.dataset.mode)));
 
+  if (carried && buttons.length) choose(carried.mode);
   marks();
   words();
 

@@ -5,14 +5,15 @@ import { Group, PerspectiveCamera, Raycaster, Vector2, Vector3 } from 'three';
 const START_TURN = -0.3; // radians, shows the lower left molars
 const MAX_TURN = 1.2;
 
-export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove }) {
+export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove, onHover }) {
   const parts = await studio.load('mouth');
   const { canvas, enamel, gum } = studio;
-  const { scene } = studio.newSet(-4.35);
-  const camera = new PerspectiveCamera(26, 1, 0.1, 100);
+  const { scene } = studio.newSet(-4.35, { contact: [0.8, -1, 7.5, 5.5] });
+  const camera = new PerspectiveCamera(26, 1, 5, 80);
 
   const dye = enamel.clone();
   dye.color.set(0xc4006a);
+  dye.sheen = 0.12; // the dye keeps its full colour
   const pointed = enamel.clone();
   pointed.color.set(0xf3a9cb);
 
@@ -50,6 +51,7 @@ export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove 
   let turn = START_TURN;
   let turnTo = START_TURN;
   let open = opening ? 0 : 1; // runs once, when the page loads
+  let hold = 0.25; // seconds: the still picture fades out before anything moves
   let wideness = 1; // set by scrolling, as the mouth arrives in the closing section
   if (opening) studio.startTiming();
 
@@ -63,7 +65,10 @@ export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove 
     turn += (turnTo - turn) * ease;
     if (Math.abs(turnTo - turn) > 0.001) busy = true;
 
-    if (open < 1) {
+    if (open < 1 && hold > 0) {
+      hold -= dt;
+      busy = true;
+    } else if (open < 1) {
       open = Math.min(1, open + dt / 1.1);
       busy = true;
       if (open === 1) {
@@ -118,11 +123,11 @@ export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove 
   };
 
   // Where the chosen tooth is on the page, for its name tag and for the booking to open from.
-  function point() {
-    if (!current || !studio.isShowing(world)) return null;
-    if (!current.geometry.boundingBox) current.geometry.computeBoundingBox();
-    return onPage(current.localToWorld(current.geometry.boundingBox.getCenter(new Vector3())));
-  }
+  const middleOf = (mesh) => {
+    if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+    return onPage(mesh.localToWorld(mesh.geometry.boundingBox.getCenter(new Vector3())));
+  };
+  const point = () => (current && studio.isShowing(world) ? middleOf(current) : null);
 
   // The height on the page that lies between the two jaws, at the front.
   const gap = () => onPage(new Vector3(0, -0.12, 2)).y;
@@ -150,6 +155,7 @@ export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove 
     hovered = mesh;
     if (hovered && hovered !== current) hovered.material = pointed;
     canvas.style.cursor = mesh ? 'pointer' : '';
+    onHover?.(mesh && mesh !== current ? mesh.userData.id : null, mesh && middleOf(mesh));
     wake();
   };
 
@@ -168,6 +174,8 @@ export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove 
     if (!drag.moved) {
       if (Math.abs(moved) < 8) return;
       drag.moved = true;
+      hover(null);
+      canvas.style.cursor = 'grabbing';
       canvas.setPointerCapture(e.pointerId);
     }
     turnTo = Math.max(-MAX_TURN, Math.min(MAX_TURN, drag.turn + moved * 0.008));
@@ -176,6 +184,7 @@ export async function createMouth3d(studio, { opening, onChoose, onOpen, onMove 
   listen('pointerup', (e) => {
     const tapped = drag && !drag.moved && toothAt(e);
     drag = null;
+    canvas.style.cursor = '';
     if (tapped) onChoose(tapped);
   });
   listen('pointercancel', () => (drag = null));

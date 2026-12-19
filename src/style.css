@@ -184,20 +184,49 @@ textarea {
   flex: none;
 }
 
+/* ---- A still of the 3D, shown until the live one is ready ----
+   The camera keeps the model a fixed share of the height, or of the width on narrow
+   screens (--fit), so the picture follows the same rule and lies exactly under it. */
+.still {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  container-type: size;
+  pointer-events: none;
+  transition: opacity 250ms linear;
+}
+.still img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%; /* stays in the middle even when it is wider than its place */
+  width: auto;
+  max-width: none;
+  height: min(100cqh, var(--fit) * 100cqw);
+  aspect-ratio: 1.4;
+}
+.still.is-gone,
+.mouth3d.is-arriving {
+  opacity: 0;
+}
+
 /* ---- The mouth and its name ---- */
 .rig {
   position: relative;
   height: 100%;
 }
 .stage {
+  position: relative;
   height: 100%;
 }
 .mouth3d {
   display: block;
   width: 100%;
   height: 100%;
+  position: relative;
   cursor: grab;
   touch-action: pan-y;
+  transition: opacity 250ms linear;
   -webkit-tap-highlight-color: transparent;
 }
 .mouth3d:active {
@@ -664,6 +693,35 @@ form {
   .booking-body {
     padding-top: 1rem;
   }
+}
+
+/* ---- From page to page ----
+   The clinic's mark, the header and the treatment stage carry over. Browsers without
+   view transitions load the next page as usual. The rule that turns this on is in
+   partials/head.html, because the browser looks for it before it has read this file. */
+.top {
+  view-transition-name: site-top;
+}
+.top .mark {
+  view-transition-name: clinic-mark;
+}
+.solo-place,
+.carry-stage .treat-place {
+  view-transition-name: stage;
+}
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+/* The two stages differ in shape, so the models fade into each other without stretching. */
+::view-transition-old(stage),
+::view-transition-new(stage) {
+  height: 100%;
+  object-fit: contain;
 }
 
 /* Reduced motion: every change still happens, at once. */

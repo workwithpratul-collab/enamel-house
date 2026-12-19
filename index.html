@@ -19,7 +19,14 @@
         <div class="hero-place" data-place="mouth">
           <!-- The mouth, its name tag and the line between them. They move around the page together. -->
           <div class="rig" id="rig">
-            <div class="stage" id="stage"></div>
+            <div class="stage" id="stage">
+              <div class="still" aria-hidden="true" style="--fit: 1.0714">
+                <picture>
+                  <source srcset="./images/still-mouth-open.webp" media="(prefers-reduced-motion: reduce)" />
+                  <img src="./images/still-mouth.webp" width="1400" height="1000" alt="" fetchpriority="high" />
+                </picture>
+              </div>
+            </div>
             <p class="side side-right" aria-hidden="true">Your right</p>
             <p class="side side-left" aria-hidden="true">Your left</p>
             <svg class="leader" aria-hidden="true"><path id="leader" /></svg>
@@ -178,7 +185,13 @@
             Save it. <span>Root canal</span>
           </button>
         </div>
-        <div class="treat-place" data-place="treatment"></div>
+        <div class="treat-place" data-place="treatment">
+          <div class="scene" data-scene-view>
+            <div class="still" aria-hidden="true" style="--fit: 1.0833">
+              <img src="./images/still-align.webp" width="1400" height="1000" loading="lazy" alt="" />
+            </div>
+          </div>
+        </div>
         <div class="treat-words">
           <p class="stage-name" data-stage-name></p>
           <p class="stage-text" data-stage-text></p>

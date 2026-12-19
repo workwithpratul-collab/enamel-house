@@ -2,7 +2,7 @@
 // A "world" (the mouth, or the treatments) is shown in one place at a time, and
 // the canvas moves there. Nothing is drawn unless something has changed.
 import {
-  DirectionalLight, Mesh, MeshPhysicalMaterial, NeutralToneMapping, PCFShadowMap,
+  CanvasTexture, DirectionalLight, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, NeutralToneMapping, PCFShadowMap,
   PlaneGeometry, PMREMGenerator, Scene, ShadowMaterial, Vector3, WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -28,23 +28,29 @@ export function createStudio({ onFail }) {
   pmrem.dispose();
 
   const enamel = new MeshPhysicalMaterial({
-    color: 0xf8f2e6, roughness: 0.24, clearcoat: 0.8, clearcoatRoughness: 0.12,
+    color: 0xf8f2e6, roughness: 0.25, clearcoat: 0.65, clearcoatRoughness: 0.1,
+    // Enamel lets a little light through at its edges. Without this they turn dark.
+    sheen: 0.4, sheenRoughness: 0.4, sheenColor: 0xffe6df,
   });
   const gum = new MeshPhysicalMaterial({
-    color: 0xb9475f, roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.28,
+    color: 0xb9475f, roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.26,
+    sheen: 0.15, sheenRoughness: 0.4, sheenColor: 0xff9db0,
   });
 
   // One big light from the upper left with a real shadow, and a rim from behind.
   // aim() keeps it there when the camera looks from another side.
-  function newSet(floorHeight) {
+  // `reach` is how far the shadow has to spread: the smaller, the finer its edge.
+  // `contact` is the soft dark patch right under the object: [x, z, width, depth].
+  const sharp = matchMedia('(min-width: 900px)').matches ? 2048 : 1024;
+  function newSet(floorHeight, { reach = 7, contact = [0, 0, 9, 8] } = {}) {
     const scene = new Scene();
     scene.environment = environment;
-    scene.environmentIntensity = 0.42;
-    const key = new DirectionalLight(0xfff4ec, 2.5);
+    scene.environmentIntensity = 0.48;
+    const key = new DirectionalLight(0xfff4ec, 2.3);
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 4, far: 30 });
-    key.shadow.radius = 7;
+    key.shadow.mapSize.set(sharp, sharp);
+    Object.assign(key.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 4, far: 30 });
+    key.shadow.radius = sharp / 300;
     key.shadow.normalBias = 0.03;
     key.shadow.intensity = 0.75;
     const rim = new DirectionalLight(0xffdfe6, 1.5);
@@ -53,13 +59,36 @@ export function createStudio({ onFail }) {
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = floorHeight;
     floor.receiveShadow = true;
-    scene.add(key, rim, floor);
+    const patch = new Mesh(
+      new PlaneGeometry(contact[2], contact[3]),
+      new MeshBasicMaterial({ map: softPatch(), color: 0x7a2a3e, opacity: 0.3, transparent: true, depthWrite: false }),
+    );
+    patch.position.set(contact[0], -contact[1], 0.01); // lies on the floor, which is turned flat
+    floor.add(patch);
+    scene.add(key, rim, key.target, floor);
     const aim = (angle) => {
       key.position.set(-6, 13, 8).applyAxisAngle(UP, angle);
       rim.position.set(7, 4, -8).applyAxisAngle(UP, angle);
     };
     aim(0);
-    return { scene, floor, shade, aim };
+    return { scene, floor, shade, patch, aim };
+  }
+
+  // A round patch that fades out evenly, for the shadow where things nearly touch the floor.
+  let patchTexture = null;
+  function softPatch() {
+    if (patchTexture) return patchTexture;
+    const size = 128;
+    const sheet = Object.assign(document.createElement('canvas'), { width: size, height: size });
+    const paint = sheet.getContext('2d');
+    const image = paint.createImageData(size, size);
+    for (let i = 0; i < size * size; i++) {
+      const away = Math.hypot((i % size) - 63.5, Math.floor(i / size) - 63.5) / 63.5;
+      image.data.set([255, 255, 255, 255 * Math.max(0, 1 - away * away) ** 2], i * 4);
+    }
+    paint.putImageData(image, 0, 0);
+    patchTexture = new CanvasTexture(sheet);
+    return patchTexture;
   }
 
   // ---- Models, each fetched once and only when asked for ----
@@ -102,9 +131,19 @@ export function createStudio({ onFail }) {
     const busy = world.update(dt);
     renderer.render(world.scene, world.camera);
     world.drawn?.();
+    reveal();
     if (gone) return;
     if (busy) wake();
     else last = 0;
+  }
+
+  // The first frame takes over from the still picture that held its place.
+  function reveal() {
+    const still = host.querySelector('.still:not(.is-gone)');
+    canvas.classList.remove('is-arriving');
+    if (!still) return;
+    still.classList.add('is-gone');
+    setTimeout(() => still.remove(), 400);
   }
 
   function resize() {
@@ -151,6 +190,7 @@ export function createStudio({ onFail }) {
       }
       world = nextWorld;
       host = nextHost;
+      canvas.classList.toggle('is-arriving', Boolean(host.querySelector('.still')));
       host.append(canvas);
       visible = true;
       last = 0;
