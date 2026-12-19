@@ -29,7 +29,7 @@
 .top-links {
   display: none;
 }
-.past-first .top-book {
+.has-bar.past-first .top-book {
   display: none; /* the bar at the bottom has it now */
 }
 
@@ -436,7 +436,7 @@
   .menu-open {
     display: none;
   }
-  .past-first .top-book {
+  .has-bar.past-first .top-book {
     display: inline-flex;
   }
   .top-links {

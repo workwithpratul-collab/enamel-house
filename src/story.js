@@ -111,10 +111,10 @@ function cross(from) {
   const heals = story.isLast; // this one changes the tooth itself, so both screens wait for it
   if (!heals) draw(from, { isNew: true });
 
-  const upright = laptop.matches;
-  const [axis, along] = upright ? ['x', 'y'] : ['y', 'x'];
   const box = frame.getBoundingClientRect();
   const clinic = hosts.clinic.parentElement.getBoundingClientRect();
+  const upright = clinic.left > box.left + 1; // the two sides are next to each other
+  const [axis, along] = upright ? ['x', 'y'] : ['y', 'x'];
   const middle = upright ? clinic.left - box.left : clinic.top - box.top;
   const way = from === 'phone' ? 1 : -1;
   const half = Math.min(box.width, box.height) * 0.17; // half the tooth at its largest

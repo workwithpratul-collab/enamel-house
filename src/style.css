@@ -14,6 +14,7 @@
   --line: color-mix(in srgb, currentColor 35%, transparent);
   --side: clamp(1rem, 4.5vw, 4rem);
   --bar: 4.25rem;
+  --small: 1rem; /* never under 16px on a phone */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   -webkit-text-size-adjust: 100%;
 }
@@ -205,7 +206,7 @@ textarea {
 .side {
   position: absolute;
   bottom: 0;
-  font-size: 0.875rem;
+  font-size: var(--small);
   pointer-events: none;
 }
 .side-right {
@@ -420,8 +421,15 @@ textarea {
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
+/* Dye on gum is too faint for words, so the name stays wine and a small dye tooth marks it. */
 .booking-name.is-chosen {
-  color: var(--dye);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.booking-name .one-tooth {
+  flex: none;
+  width: 1.9em;
 }
 .booking-hint {
   display: none;
@@ -507,7 +515,7 @@ textarea {
 }
 .date {
   display: block;
-  font-size: 0.9375rem;
+  font-size: var(--small);
   font-weight: 400;
 }
 @media (hover: hover) {
@@ -570,6 +578,9 @@ form {
 
 /* ---- Laptop ---- */
 @media (min-width: 900px) {
+  :root {
+    --small: 0.9375rem;
+  }
   .hero {
     min-height: max(38rem, 100svh - 3.5rem);
   }
@@ -609,7 +620,7 @@ form {
   }
   .side {
     bottom: 1.5rem;
-    font-size: 0.9375rem;
+    font-size: var(--small);
   }
   .side-right {
     left: 14%;
@@ -655,9 +666,13 @@ form {
   }
 }
 
+/* Reduced motion: every change still happens, at once. */
 @media (prefers-reduced-motion: reduce) {
-  .crown,
-  .enamel {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
   }
 }

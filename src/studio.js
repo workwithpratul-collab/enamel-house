@@ -165,7 +165,7 @@ export function createStudio({ onFail }) {
     endTiming() {
       const times = timing?.sort((a, b) => a - b) ?? [];
       timing = null;
-      if (times.length > 8 && 1000 / times[times.length >> 1] < SLOWEST) onFail();
+      if (times.length > 3 && 1000 / times[times.length >> 1] < SLOWEST) onFail();
     },
 
     destroy() {

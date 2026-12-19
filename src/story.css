@@ -41,7 +41,7 @@
 .owner .bar {
   display: none;
 }
-.owner.past-first .top-book {
+.owner.has-bar.past-first .top-book {
   display: inline-flex;
 }
 /* One WhatsApp button on this page: the one for owners. */
@@ -84,7 +84,7 @@
 }
 .intro h1 {
   display: contents;
-  font-size: clamp(3rem, 15.4vw, 7.5rem);
+  font-size: clamp(3rem, min(15.4vw, 13svh), 7.5rem);
   font-weight: 500;
   line-height: 0.86;
   letter-spacing: -0.055em;
@@ -202,7 +202,7 @@
   max-width: 6.2em;
 }
 .tell p:last-child {
-  font-size: 0.9375rem;
+  font-size: var(--small);
 }
 .story .line {
   order: 2;
@@ -534,7 +534,7 @@ div.bubble {
 .steps li {
   padding-top: 0.25rem;
   border-top: 4px solid var(--steel-mid);
-  font-size: 0.9375rem;
+  font-size: var(--small);
   line-height: 1.2;
   text-align: center;
 }
@@ -702,6 +702,9 @@ div.bubble {
   .steps li:nth-child(-n + 3):is(.is-done, [aria-current]) {
     border-color: var(--wine);
   }
+  .steps li {
+    white-space: nowrap;
+  }
   .steps-number {
     margin-right: 0.4em;
     font-weight: 600;
@@ -804,7 +807,7 @@ div.bubble {
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
   margin-top: 0.5rem;
-  font-size: 0.9375rem;
+  font-size: var(--small);
 }
 .day-key span::before {
   content: '';
@@ -824,7 +827,7 @@ div.bubble {
 }
 .day-hours {
   margin: 1rem 0 0 4rem;
-  font-size: 0.9375rem;
+  font-size: var(--small);
 }
 .day li {
   display: grid;
@@ -839,7 +842,7 @@ div.bubble {
   background: var(--steel-light);
 }
 .lane-name {
-  font-size: 0.9375rem;
+  font-size: var(--small);
   font-weight: 500;
 }
 .block {
@@ -850,7 +853,7 @@ div.bubble {
   overflow: hidden;
   container-type: inline-size;
   background: var(--steel-mid);
-  font-size: 0.9375rem;
+  font-size: var(--small);
   line-height: 1.15;
 }
 .block > :is(b, span) {
@@ -918,7 +921,7 @@ div.bubble {
 }
 .waiting-who p,
 .waiting-owed span {
-  font-size: 0.9375rem;
+  font-size: var(--small);
   line-height: 1.25;
 }
 .waiting-owed {
@@ -970,7 +973,7 @@ div.bubble {
   resize: vertical;
 }
 .writer-note {
-  font-size: 0.9375rem;
+  font-size: var(--small);
 }
 
 /* ---- What is real: a tooth that is only an outline so far ---- */
@@ -1176,5 +1179,37 @@ div.bubble {
 @media (max-width: 899px) {
   .real h3 {
     margin-top: 0;
+  }
+}
+
+/* ---- A phone on its side: the two screens stand next to each other ---- */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 500px) {
+  .story-hold {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / 1fr 1fr;
+    height: max(100svh, 22rem);
+    background: linear-gradient(90deg, var(--gum) 50%, var(--steel) 0);
+  }
+  .riya {
+    margin: 0;
+    padding-block: 0 0.5rem;
+  }
+  .clinic {
+    padding-block: 0 0.5rem;
+  }
+  .tell,
+  .story .line {
+    order: 0;
+    min-height: 3.4rem;
+  }
+  .when {
+    font-size: 1.75rem;
+  }
+  .story .line {
+    font-size: 1.625rem;
+  }
+  .steps {
+    grid-column: 1 / -1;
+    padding-block: 0 0.5rem;
   }
 }
